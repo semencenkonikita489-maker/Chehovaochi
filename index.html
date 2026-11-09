@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный музей А.П. Чехова</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f0e6;--bg-deep:#ebe2cf;--paper:#fbf6ec;--ink:#1f1c17;--ink-soft:#4a4438;--muted:#8a7e69;--line:#d9cdb2;--primary:#8a2a2a;--primary-soft:#b85a5a;--accent:#4a5d3f;--gold:#b8853a;--ok:#2e6e3e;--bad:#a83030;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;}
+.topbar{background:var(--bg-deep);border-bottom:1px solid var(--line);padding:14px 0;position:sticky;top:0;z-index:100;}
+.topbar-inner{max-width:1280px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;}
+.brand-logo{width:36px;height:36px;color:var(--primary);}
+.brand-name{font-family:'DM Serif Display',serif;font-size:18px;}
+.brand-sub{font-size:11px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;}
+.nav{display:flex;gap:6px;align-items:center;}
+.nav a{color:var(--ink-soft);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:6px;font-weight:500;}
+.nav a:hover{background:rgba(138,42,42,.08);color:var(--primary);}
+.hero{position:relative;padding:80px 32px 100px;max-width:1280px;margin:0 auto;overflow:hidden;}
+.hero-eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);margin-bottom:20px;font-weight:600;display:flex;align-items:center;gap:10px;}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--primary);}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(40px,7vw,88px);line-height:1.02;letter-spacing:-.015em;margin-bottom:24px;max-width:1000px;}
+.hero h1 em{font-style:italic;color:var(--primary);}
+.hero-lead{font-size:20px;max-width:720px;color:var(--ink-soft);margin-bottom:36px;}
+.hero-meta{display:flex;gap:32px;flex-wrap:wrap;margin-bottom:36px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.hero-meta-item{display:flex;flex-direction:column;}
+.hero-meta-label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);}
+.hero-meta-value{font-family:'DM Serif Display',serif;font-size:22px;}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:6px;font-weight:500;font-size:14px;text-decoration:none;cursor:pointer;border:1px solid transparent;}
+.btn-primary{background:var(--primary);color:var(--paper);}
+.btn-primary:hover{background:#6e1f1f;}
+.btn-secondary{background:transparent;color:var(--ink);border-color:var(--line);}
+.btn-secondary:hover{border-color:var(--ink);}
+.section{max-width:1280px;margin:0 auto;padding:80px 32px;}
+.section+.section{border-top:1px solid var(--line);}
+.section-header{margin-bottom:56px;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;}
+.section-eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);margin-bottom:14px;font-weight:600;}
+.section h2{font-family:'DM Serif Display',serif;font-size:clamp(32px,4.5vw,52px);line-height:1.1;margin-bottom:16px;}
+.section-sub{font-size:17px;color:var(--muted);max-width:600px;}
+.section-num{font-family:'DM Serif Display',serif;font-size:28px;color:var(--line);font-style:italic;}
+.timeline{position:relative;padding-left:60px;}
+.timeline::before{content:'';position:absolute;left:14px;top:0;bottom:0;width:2px;background:var(--line);}
+.tl-item{position:relative;padding-bottom:64px;display:grid;grid-template-columns:110px 1fr;gap:36px;}
+.tl-item::before{content:'';position:absolute;left:-52px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--primary);}
+.tl-item:last-child{padding-bottom:0;}
+.tl-year{font-family:'DM Serif Display',serif;font-size:26px;color:var(--primary);font-style:italic;line-height:1.15;}
+.tl-content h3{font-family:'DM Serif Display',serif;font-size:24px;margin-bottom:14px;color:var(--ink);}
+.tl-content p{color:var(--ink-soft);font-size:15px;line-height:1.7;margin-bottom:12px;}
+.tl-content blockquote{font-family:'DM Serif Display',serif;font-style:italic;font-size:16px;line-height:1.6;color:var(--primary);padding:14px 22px;background:var(--paper);border-left:3px solid var(--primary);border-radius:0 10px 10px 0;margin:16px 0;}
+.tl-content blockquote .attrib{display:block;font-family:'Outfit',sans-serif;font-style:normal;font-size:12px;color:var(--muted);margin-top:6px;text-transform:uppercase;letter-spacing:.08em;}
+.tl-tag{display:inline-block;font-size:11px;padding:3px 10px;background:rgba(138,42,42,.1);color:var(--primary);border-radius:20px;text-transform:uppercase;letter-spacing:.05em;margin-right:6px;margin-bottom:6px;}
+.epoch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+.epoch-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:32px 28px;transition:transform .25s,box-shadow .25s;}
+.epoch-card:hover{border-color:var(--primary-soft); transform:translateY(-3px); box-shadow:0 14px 36px -10px rgba(31,28,23,.15);}
+.epoch-icon{width:40px;height:40px;color:var(--primary);margin-bottom:20px;}
+.epoch-card h3{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;}
+.epoch-card .epoch-year{font-size:12px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;}
+.epoch-card p{font-size:14px;color:var(--ink-soft);}
+.works-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;}
+.work-card{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;position:relative;transition:transform .25s,box-shadow .25s;}
+.work-card:hover{transform:translateY(-3px);box-shadow:0 14px 36px -10px rgba(31,28,23,.15);border-color:var(--primary-soft);}
+.work-card::after{content:'↗';position:absolute;top:14px;right:16px;font-size:18px;color:#fff;opacity:0;z-index:4;text-shadow:0 2px 8px rgba(0,0,0,.6);}
+.work-card:hover::after{opacity:1;}
+.work-cover{aspect-ratio:3/4;color:#fff;padding:20px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;background:#4a4438;}
+.work-cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .5s;}
+.work-card:hover .work-cover-img{transform:scale(1.05);}
+.work-cover::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(31,28,23,.15) 0%,rgba(31,28,23,.75) 100%);}
+.work-cover-genre,.work-cover-title{position:relative;z-index:2;}
+.work-cover-genre{font-size:11px;letter-spacing:.15em;text-transform:uppercase;text-shadow:0 1px 4px rgba(0,0,0,.6);}
+.work-cover-title{font-family:'DM Serif Display',serif;font-size:22px;line-height:1.15;text-shadow:0 2px 8px rgba(0,0,0,.6);}
+.work-info{padding:16px 20px 20px;}
+.work-info h4{font-family:'DM Serif Display',serif;font-size:17px;margin-bottom:4px;}
+.work-info .work-year{font-size:12px;color:var(--muted);margin-bottom:8px;}
+.work-info .work-meta{font-size:13px;color:var(--ink-soft);}
+.work-info .work-open{display:inline-block;margin-top:10px;font-size:12px;color:var(--primary);font-weight:600;}
+.gallery-mosaic{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:140px;gap:12px;}
+.gal{border:1px solid var(--line);border-radius:10px;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;color:#fff;cursor:pointer;background:#4a4438;transition:transform .25s,box-shadow .25s;}
+.gal::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(31,28,23,.05) 0%,rgba(31,28,23,.7) 100%);}
+.gal-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .5s;}
+.gal:hover .gal-bg{transform:scale(1.06);}
+.gal:hover{transform:translateY(-2px);box-shadow:0 12px 28px -8px rgba(31,28,23,.3);}
+.gal-content{position:relative;z-index:2;}
+.gal-label{font-size:10px;letter-spacing:.15em;text-transform:uppercase;opacity:.95;margin-bottom:4px;text-shadow:0 1px 4px rgba(0,0,0,.6);}
+.gal-title{font-family:'DM Serif Display',serif;font-size:18px;line-height:1.15;text-shadow:0 2px 6px rgba(0,0,0,.6);}
+.gal-1{grid-column:span 5;grid-row:span 3;}
+.gal-2{grid-column:span 4;grid-row:span 2;}
+.gal-3{grid-column:span 3;grid-row:span 2;}
+.gal-4{grid-column:span 4;grid-row:span 2;}
+.gal-5{grid-column:span 3;grid-row:span 2;}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+.media-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;position:relative;transition:transform .25s,box-shadow .25s;}
+.media-card:hover{transform:translateY(-2px);box-shadow:0 14px 30px -8px rgba(31,28,23,.13);border-color:var(--primary-soft);}
+.media-thumb{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:#4a4438;}
+.media-thumb-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .5s;}
+.media-card:hover .media-thumb-bg{transform:scale(1.06);}
+.media-thumb::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(31,28,23,.25) 0%,rgba(31,28,23,.65) 100%);}
+.media-thumb.audio::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,rgba(74,93,63,.55),rgba(74,93,63,.3));}
+.media-thumb.video::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,rgba(138,42,42,.55),rgba(138,42,42,.3));}
+.media-thumb.photo::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,rgba(90,69,48,.55),rgba(90,69,48,.3));}
+.media-thumb-icon{width:60px;height:60px;color:#fff;z-index:2;position:relative;filter:drop-shadow(0 4px 14px rgba(0,0,0,.6));}
+.media-thumb .duration{position:absolute;bottom:12px;right:12px;z-index:3;background:rgba(31,28,23,.8);color:#fff;font-size:11px;padding:4px 10px;border-radius:12px;font-family:'JetBrains Mono',monospace;}
+.media-thumb .play-badge{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.2);opacity:0;transition:opacity .25s;}
+.media-card:hover .play-badge{opacity:1;}
+.play-badge svg{width:68px;height:68px;color:#fff;filter:drop-shadow(0 4px 12px rgba(0,0,0,.6));}
+.media-info{padding:18px 22px 22px;}
+.media-info .tag{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--primary);font-weight:600;margin-bottom:8px;}
+.media-info h3{font-family:'DM Serif Display',serif;font-size:19px;margin-bottom:6px;line-height:1.2;}
+.media-info p{font-size:13px;color:var(--muted);}
+.media-info .media-open{display:inline-block;margin-top:10px;font-size:12px;color:var(--primary);font-weight:600;}
+.quote-block{background:var(--paper);border-left:3px solid var(--primary);padding:32px 40px;border-radius:0 14px 14px 0;margin:48px 0;max-width:900px;}
+.quote-block .quote-text{font-family:'DM Serif Display',serif;font-style:italic;font-size:24px;line-height:1.4;margin-bottom:12px;}
+.quote-block .quote-attr{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;}
+.task-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;}
+.task-tab{padding:8px 18px;border:1px solid var(--line);background:transparent;border-radius:100px;font-size:13px;color:var(--ink-soft);cursor:pointer;font-family:'Outfit',sans-serif;font-weight:500;}
+.task-tab:hover{border-color:var(--ink);}
+.task-tab.active{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.task-list{display:grid;gap:14px;}
+.task{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px 24px;display:grid;grid-template-columns:50px 1fr auto;gap:20px;align-items:center;cursor:pointer;transition:all .2s;position:relative;}
+.task:hover{border-color:var(--primary-soft);transform:translateX(3px);box-shadow:0 8px 20px -8px rgba(31,28,23,.12);}
+.task::after{content:'↗';position:absolute;top:12px;right:14px;font-size:14px;color:var(--primary);opacity:0;transition:opacity .25s;}
+.task:hover::after{opacity:.7;}
+.task-num{font-family:'DM Serif Display',serif;font-size:32px;color:var(--primary);font-style:italic;}
+.task-text h4{font-family:'DM Serif Display',serif;font-size:17px;margin-bottom:4px;}
+.task-text p{font-size:13px;color:var(--ink-soft);}
+.task-badge{font-size:11px;padding:4px 10px;border-radius:20px;font-weight:500;white-space:nowrap;}
+.task-badge.test{background:rgba(74,93,63,.12);color:var(--accent);}
+.task-badge.analytic{background:rgba(138,42,42,.1);color:var(--primary);}
+.task-badge.creative{background:rgba(184,133,58,.15);color:var(--gold);}
+.task-badge.project{background:rgba(74,93,63,.15);color:var(--accent);}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:32px;padding:56px 0;margin:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.stat-num{font-family:'DM Serif Display',serif;font-size:56px;color:var(--primary);line-height:1;margin-bottom:8px;font-style:italic;}
+.stat-label{font-size:13px;color:var(--muted);}
+.place-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;}
+.place-card{position:relative;border-radius:14px;overflow:hidden;cursor:pointer;min-height:230px;display:flex;align-items:flex-end;border:1px solid var(--line);background:#4a4438;transition:transform .25s,box-shadow .25s;}
+.place-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .5s;}
+.place-card::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(31,28,23,.1) 0%,rgba(31,28,23,.82) 100%);}
+.place-card:hover{transform:translateY(-3px);box-shadow:0 14px 36px -10px rgba(31,28,23,.25);border-color:var(--primary-soft);}
+.place-card:hover img{transform:scale(1.05);}
+.place-card::before{content:'↗';position:absolute;top:14px;right:16px;font-size:18px;color:#fff;opacity:0;z-index:4;text-shadow:0 2px 8px rgba(0,0,0,.6);transition:opacity .25s;}
+.place-card:hover::before{opacity:1;}
+.place-info{position:relative;z-index:2;padding:20px 22px;color:#fff;width:100%;}
+.place-region{font-size:10px;letter-spacing:.15em;text-transform:uppercase;opacity:.9;margin-bottom:4px;text-shadow:0 1px 4px rgba(0,0,0,.6);}
+.place-info h3{font-family:'DM Serif Display',serif;font-size:26px;line-height:1.1;text-shadow:0 2px 8px rgba(0,0,0,.6);}
+.place-years{font-size:12px;opacity:.85;margin-top:6px;text-shadow:0 1px 4px rgba(0,0,0,.6);}
+.ency-note{font-size:15px;color:var(--ink-soft);line-height:1.7;margin-bottom:28px;padding:18px 22px;background:var(--bg);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;}
+.ency-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;}
+.ency-lead{font-family:'DM Serif Display',serif;font-style:italic;font-size:17px;line-height:1.65;color:var(--ink);margin:4px 0 18px;}
+footer{background:var(--ink);color:var(--bg);padding:56px 32px 32px;margin-top:80px;}
+.footer-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px;}
+.footer-brand h3{font-family:'DM Serif Display',serif;font-size:26px;margin-bottom:12px;}
+.footer-brand p{font-size:14px;opacity:.7;}
+footer h4{font-family:'DM Serif Display',serif;font-size:17px;margin-bottom:14px;}
+footer ul{list-style:none;}
+footer ul li{font-size:13px;margin-bottom:8px;opacity:.75;}
+footer ul li a{color:inherit;text-decoration:none;cursor:pointer;}
+footer ul li a:hover{opacity:1;color:var(--gold);}
+.footer-bottom{max-width:1280px;margin:40px auto 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);font-size:12px;opacity:.6;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+.silhouette{position:absolute;right:4%;top:50%;transform:translateY(-50%);width:320px;opacity:.06;pointer-events:none;z-index:0;}
+.modal-overlay{position:fixed;inset:0;background:rgba(31,28,23,.78);backdrop-filter:blur(6px);z-index:1000;display:none;align-items:flex-start;justify-content:center;padding:40px 20px;overflow-y:auto;opacity:0;transition:opacity .25s;}
+.modal-overlay.active{display:flex;opacity:1;}
+.modal{background:var(--paper);border-radius:16px;max-width:860px;width:100%;position:relative;border:1px solid var(--line);box-shadow:0 30px 70px -20px rgba(0,0,0,.5);animation:modalIn .32s cubic-bezier(.22,1,.36,1);margin:auto;}
+@keyframes modalIn{from{transform:translateY(24px) scale(.98);opacity:0;}to{transform:translateY(0) scale(1);opacity:1;}}
+.modal-close{position:absolute;top:14px;right:16px;width:40px;height:40px;border-radius:50%;background:rgba(31,28,23,.06);border:none;font-size:26px;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:5;transition:all .2s;}
+.modal-close:hover{background:var(--primary);color:var(--paper);transform:rotate(90deg);}
+.modal-body{padding:44px 48px 40px;}
+.modal-eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);font-weight:600;margin-bottom:12px;}
+.modal-body h2{font-family:'DM Serif Display',serif;font-size:clamp(28px,4vw,40px);line-height:1.1;margin-bottom:6px;}
+.modal-sub{font-size:14px;color:var(--muted);margin-bottom:24px;}
+.modal-body p{font-size:15px;color:var(--ink-soft);line-height:1.7;margin-bottom:16px;}
+.modal-divider{height:1px;background:var(--line);margin:24px 0;border:0;}
+.modal-excerpt{font-family:'DM Serif Display',serif;font-style:italic;font-size:18px;line-height:1.65;color:var(--ink);padding:22px 26px;background:var(--bg);border-left:3px solid var(--primary);border-radius:0 10px 10px 0;margin:20px 0;white-space:pre-line;}
+.modal-excerpt-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--primary);font-weight:600;margin-bottom:8px;font-family:'Outfit',sans-serif;font-style:normal;}
+.modal-excerpt-attr{font-family:'Outfit',sans-serif;font-style:normal;font-size:12px;color:var(--muted);margin-top:10px;text-transform:uppercase;letter-spacing:.08em;}
+.modal-video{margin:22px 0;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:16/9;}
+.modal-video iframe{width:100%;height:100%;border:0;display:block;}
+.modal-image{margin:22px 0;border-radius:12px;overflow:hidden;border:1px solid var(--line);position:relative;aspect-ratio:16/10;cursor:zoom-in;background:#4a4438;box-shadow:0 10px 30px -12px rgba(31,28,23,.3);}
+.modal-image img{width:100%;height:100%;object-fit:cover;display:block;position:relative;z-index:1;}
+.modal-image-caption{position:absolute;left:0;right:0;bottom:0;padding:16px 20px 14px;z-index:2;background:linear-gradient(to top,rgba(31,28,23,.92),rgba(31,28,23,0));color:var(--paper);font-size:12px;}
+.modal-image-caption strong{font-family:'DM Serif Display',serif;font-weight:400;font-size:15px;display:block;margin-bottom:2px;}
+.modal-image-zoom{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:rgba(31,28,23,.6);color:#fff;display:flex;align-items:center;justify-content:center;z-index:3;opacity:0;transition:opacity .25s;pointer-events:none;}
+.modal-image:hover .modal-image-zoom{opacity:1;}
+.lightbox{position:fixed;inset:0;background:rgba(15,13,10,.95);z-index:2000;display:none;align-items:center;justify-content:center;padding:40px;opacity:0;transition:opacity .25s;}
+.lightbox.active{display:flex;opacity:1;}
+.lightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 30px 80px rgba(0,0,0,.7);}
+.lightbox-close{position:absolute;top:24px;right:28px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;border:none;font-size:30px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.lightbox-close:hover{background:var(--primary);}
+.lightbox-caption{position:absolute;left:0;right:0;bottom:24px;text-align:center;color:#fff;font-size:14px;padding:0 24px;font-family:'DM Serif Display',serif;font-style:italic;text-shadow:0 2px 12px rgba(0,0,0,.6);}
+.modal-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;}
+.modal-links .btn{font-size:13px;padding:10px 18px;}
+.modal-links .btn svg{width:14px;height:14px;}
+.modal-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px;}
+.modal-tag{font-size:11px;padding:4px 10px;border-radius:20px;background:rgba(138,42,42,.08);color:var(--primary);text-transform:uppercase;letter-spacing:.05em;font-weight:500;}
+.modal-audio{display:flex;align-items:center;gap:16px;padding:18px 22px;background:var(--bg);border-radius:12px;margin:20px 0;border:1px solid var(--line);}
+.modal-audio-icon{width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--paper);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.modal-audio-text{font-size:14px;color:var(--ink-soft);}
+.modal-audio-text strong{display:block;color:var(--ink);font-size:15px;margin-bottom:2px;}
+.page-marker{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11px;padding:4px 10px;background:var(--bg-deep);border:1px solid var(--line);border-radius:100px;color:var(--muted);margin-bottom:14px;}
+.task-intro{font-size:16px;color:var(--ink-soft);line-height:1.7;margin-bottom:24px;padding:18px 22px;background:var(--bg);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;}
+.quiz{margin:24px 0;}
+.quiz-item{padding:22px 0;border-bottom:1px solid var(--line);}
+.quiz-item:last-child{border-bottom:0;}
+.quiz-q{font-family:'DM Serif Display',serif;font-size:18px;line-height:1.35;color:var(--ink);margin-bottom:14px;display:flex;gap:12px;align-items:flex-start;}
+.quiz-q .qn{flex-shrink:0;font-style:italic;color:var(--primary);font-size:16px;margin-top:2px;}
+.quiz-options{display:flex;flex-direction:column;gap:8px;padding-left:28px;}
+.quiz-opt{display:block;width:100%;text-align:left;padding:12px 18px;background:var(--paper);border:1px solid var(--line);border-radius:10px;font-family:'Outfit',sans-serif;font-size:14px;color:var(--ink-soft);cursor:pointer;transition:all .15s;line-height:1.5;}
+.quiz-opt:hover:not([data-answered]){border-color:var(--primary-soft);background:rgba(138,42,42,.03);color:var(--ink);}
+.quiz-opt[data-answered]{cursor:default;}
+.quiz-opt.correct{background:rgba(46,110,62,.12);border-color:var(--ok);color:var(--ok);font-weight:500;}
+.quiz-opt.correct::before{content:'✓ ';font-weight:700;}
+.quiz-opt.wrong{background:rgba(168,48,48,.1);border-color:var(--bad);color:var(--bad);}
+.quiz-opt.wrong::before{content:'✕ ';font-weight:700;}
+.quiz-score{margin-top:20px;padding:20px 24px;background:var(--bg);border-radius:12px;text-align:center;font-family:'DM Serif Display',serif;font-size:20px;color:var(--ink);display:none;}
+.quiz-score.show{display:block;animation:modalIn .4s;}
+.quiz-score .num{color:var(--primary);font-size:28px;font-style:italic;}
+.quiz-reset{display:block;margin:14px auto 0;padding:8px 20px;background:transparent;border:1px solid var(--line);border-radius:8px;font-family:'Outfit',sans-serif;font-size:13px;color:var(--ink-soft);cursor:pointer;}
+.quiz-reset:hover{border-color:var(--ink);color:var(--ink);}
+.step-list{list-style:none;counter-reset:s;display:grid;gap:14px;margin:20px 0;}
+.step-list li{counter-increment:s;position:relative;padding:16px 20px 16px 60px;background:var(--paper);border:1px solid var(--line);border-radius:12px;font-size:14px;color:var(--ink-soft);line-height:1.6;}
+.step-list li::before{content:counter(s);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--primary);color:var(--paper);display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-style:italic;font-size:16px;}
+.step-list li strong{color:var(--ink);display:block;margin-bottom:4px;font-family:'DM Serif Display',serif;font-weight:400;font-size:16px;}
+.hint{margin:14px 0;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden;}
+.hint summary{padding:12px 18px;cursor:pointer;font-size:13px;color:var(--primary);font-weight:600;list-style:none;display:flex;align-items:center;gap:8px;}
+.hint summary::-webkit-details-marker{display:none;}
+.hint summary::before{content:'▸';transition:transform .2s;display:inline-block;}
+.hint[open] summary::before{transform:rotate(90deg);}
+.hint[open] summary{border-bottom:1px solid var(--line);}
+.hint .hint-body{padding:16px 20px;font-size:14px;color:var(--ink-soft);line-height:1.65;}
+.criteria{display:grid;gap:10px;margin:20px 0;padding:20px 22px;background:rgba(74,93,63,.06);border-radius:12px;border:1px dashed var(--line);}
+.criteria-item{display:flex;gap:10px;font-size:14px;color:var(--ink-soft);line-height:1.5;}
+.criteria-item svg{flex-shrink:0;color:var(--accent);margin-top:3px;}
+.example-box{padding:18px 22px;background:var(--bg);border-radius:10px;border-left:3px solid var(--gold);margin:16px 0;font-family:'DM Serif Display',serif;font-style:italic;font-size:15px;line-height:1.7;color:var(--ink);}
+.example-box .ex-label{font-family:'Outfit',sans-serif;font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:8px;}
+.map-places{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:18px 0;}
+.map-place{padding:12px 16px;background:var(--paper);border:1px solid var(--line);border-radius:10px;font-size:13px;color:var(--ink-soft);line-height:1.45;}
+.map-place strong{display:block;color:var(--ink);font-family:'DM Serif Display',serif;font-weight:400;font-size:15px;margin-bottom:2px;}
+.form-group{margin-bottom:20px;}
+.form-label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:8px;letter-spacing:.02em;}
+.form-label .req{color:var(--primary);margin-left:2px;}
+.form-input,.form-textarea,.form-select{width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-family:'Outfit',sans-serif;font-size:14px;color:var(--ink);line-height:1.5;transition:border-color .18s,box-shadow .18s;}
+.form-input:focus,.form-textarea:focus,.form-select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(138,42,42,.08);}
+.form-textarea{min-height:120px;resize:vertical;font-family:'Outfit',sans-serif;}
+.form-select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%234a4438' stroke-width='1.6' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px;}
+.form-rating{display:flex;gap:6px;flex-wrap:wrap;}
+.form-rating input{position:absolute;opacity:0;pointer-events:none;}
+.form-rating label{cursor:pointer;padding:8px 16px;background:var(--paper);border:1px solid var(--line);border-radius:100px;font-size:13px;color:var(--ink-soft);transition:all .15s;}
+.form-rating label:hover{border-color:var(--primary-soft);}
+.form-rating input:checked+label{background:var(--primary);color:var(--paper);border-color:var(--primary);}
+.form-submit{width:100%;padding:14px 22px;background:var(--primary);color:var(--paper);border:none;border-radius:10px;font-family:'Outfit',sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:all .18s;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:10px;}
+.form-submit:hover{background:#6e1f1f;transform:translateY(-1px);}
+.form-submit:disabled{opacity:.6;cursor:wait;transform:none;}
+.form-success{display:none;text-align:center;padding:32px 20px;}
+.form-success.show{display:block;animation:modalIn .4s;}
+.form-success-icon{width:72px;height:72px;border-radius:50%;background:rgba(46,110,62,.12);color:var(--ok);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;}
+.form-success h3{font-family:'DM Serif Display',serif;font-size:26px;color:var(--ink);margin-bottom:10px;}
+.form-success p{font-size:15px;color:var(--ink-soft);line-height:1.6;max-width:400px;margin:0 auto 20px;}
+@keyframes spin{from{transform:rotate(0);}to{transform:rotate(360deg);}}
+@media(max-width:880px){
+  .topbar-inner{flex-direction:column;gap:12px;align-items:flex-start;padding:0 20px;}
+  .nav{overflow-x:auto;width:100%;flex-wrap:nowrap;}
+  .nav a{white-space:nowrap;}
+  .section{padding:60px 20px;}
+  .hero{padding:50px 20px 70px;}
+  .section-header{grid-template-columns:1fr;gap:12px;}
+  .tl-item{grid-template-columns:1fr;gap:8px;padding-left:0;padding-bottom:52px;}
+  .timeline{padding-left:24px;}
+  .tl-item::before{left:-22px;}
+  .tl-year{font-size:22px;}
+  .tl-content h3{font-size:21px;}
+  .gallery-mosaic{grid-template-columns:repeat(6,1fr);grid-auto-rows:120px;}
+  .gal-1{grid-column:span 6;}
+  .gal-2,.gal-3,.gal-4,.gal-5{grid-column:span 3;}
+  .task{grid-template-columns:1fr;}
+  .task-num{font-size:24px;}
+  .footer-inner{grid-template-columns:1fr 1fr;gap:32px;}
+  .silhouette{display:none;}
+  .modal-body{padding:32px 22px 28px;}
+  .modal-overlay{padding:20px 12px;}
+  .quiz-options{padding-left:0;}
+  .place-card{min-height:200px;}
+}
+</style>
+</head>
+<body>
+
+<svg class="silhouette" viewBox="0 0 200 400" fill="currentColor">
+  <ellipse cx="100" cy="60" rx="28" ry="32"/>
+  <path d="M 70 50 Q 100 20 130 50 Q 135 70 130 85 Q 100 75 70 85 Q 65 70 70 50"/>
+  <rect x="78" y="92" width="44" height="160" rx="8"/>
+  <rect x="40" y="100" width="40" height="12" rx="6"/>
+  <rect x="120" y="100" width="40" height="12" rx="6"/>
+  <path d="M 60 252 Q 80 300 100 350 L 100 400 L 70 400 L 70 320 Z"/>
+  <path d="M 140 252 Q 120 300 100 350 L 100 400 L 130 400 L 130 320 Z"/>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="#top" class="brand">
+      <svg class="brand-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-7h6v7"/></svg>
+      <div><div class="brand-name">Интерактивный музей Чехова</div><div class="brand-sub">ЭОР · 9–11 классы · Google Sites</div></div>
+    </a>
+    <nav class="nav">
+      <a href="#biography">Биография</a><a href="#epoch">Эпоха</a><a href="#works">Творчество</a>
+      <a href="#gallery">Галерея</a><a href="#media">Медиа</a><a href="#encyclopedia">Энциклопедия</a>
+      <a href="#christian-images">Христианские образы</a>
+      <a href="#tasks">Задания</a>
+    </nav>
+  </div>
+</header>
+
+<section id="top" class="hero">
+  <div class="hero-eyebrow">Электронный образовательный ресурс</div>
+  <h1>Антон Павлович <em>Чехов</em><br>живой голос русской литературы</h1>
+  <p class="hero-lead">Интерактивный музей писателя, изучаемого в&nbsp;9–11&nbsp;классах: биография, эпоха, тексты, иллюстрации, спектакли, энциклопедия «Гений места», христианские образы и&nbsp;12 заданий для самостоятельной работы.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><span class="hero-meta-label">Писатель</span><span class="hero-meta-value">А.&nbsp;П.&nbsp;Чехов</span></div>
+    <div class="hero-meta-item"><span class="hero-meta-label">Годы жизни</span><span class="hero-meta-value">1860–1904</span></div>
+    <div class="hero-meta-item"><span class="hero-meta-label">Аудитория</span><span class="hero-meta-value">9–11 классы</span></div>
+    <div class="hero-meta-item"><span class="hero-meta-label">Платформа</span><span class="hero-meta-value">Google Sites</span></div>
+  </div>
+  <div class="hero-cta">
+    <a href="#biography" class="btn btn-primary">Начать знакомство <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a href="#encyclopedia" class="btn btn-secondary">Энциклопедия «Гений места»</a>
+    <a href="#tasks" class="btn btn-secondary">Перейти к заданиям</a>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px;">
+  <div class="stats-row">
+    <div class="stat"><div class="stat-num">600+</div><div class="stat-label">рассказов и&nbsp;фельетонов</div></div>
+    <div class="stat"><div class="stat-num">7</div><div class="stat-label">великих пьес</div></div>
+    <div class="stat"><div class="stat-num">44</div><div class="stat-label">года жизни</div></div>
+    <div class="stat"><div class="stat-num">6</div><div class="stat-label">мест-«гениев» в&nbsp;энциклопедии</div></div>
+    <div class="stat"><div class="stat-num">12</div><div class="stat-label">заданий для самостоятельной работы</div></div>
+    <div class="stat"><div class="stat-num">100+</div><div class="stat-label">языков переводов произведений</div></div>
+  </div>
+</section>
+
+<section id="biography" class="section">
+  <div class="section-header">
+    <div><div class="page-marker">Глава I · biography</div><div class="section-eyebrow">Биография</div><h2>Путь длиной в&nbsp;жизнь</h2><p class="section-sub">Шесть периодов жизни — и&nbsp;седьмая глава: память, которая продолжается до&nbsp;сих пор.</p></div>
+    <div class="section-num">I</div>
+  </div>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-year">1860–<br>1879</div><div class="tl-content"><h3>Таганрог. Детство</h3><p>Антон Павлович Чехов родился <strong>17 (29) января 1860 года</strong> в&nbsp;Таганроге. Третий из&nbsp;шести детей купца Павла Егоровича Чехова и&nbsp;Евгении Яковлевны.</p><p>Отец держал бакалейную лавку, где с&nbsp;малых лет помогали сыновья. По&nbsp;ночам Антон пел в&nbsp;церковном хоре — отец был регентом и&nbsp;не&nbsp;прощал фальшивых нот.</p><p>В&nbsp;1868 году Антон поступил в&nbsp;таганрогскую гимназию. Именно там он открыл для себя театр: в&nbsp;тринадцать лет увидел оперетту Оффенбаха «Прекрасная Елена» — и&nbsp;влюбился в&nbsp;сцену на&nbsp;всю жизнь. Дома дети Чеховы ставили спектакли, а&nbsp;Антон выпускал рукописный журнал «Заика» и&nbsp;рисовал карикатуры.</p><p>В&nbsp;1876 году отец разорился и&nbsp;уехал от долговой тюрьмы в&nbsp;Москву. Шестнадцатилетний Антон остался в&nbsp;Таганроге один: зарабатывал репетиторством, посылал деньги семье, окончил гимназию — и&nbsp;сохранил то чувство юмора, которое позже станет его бронёй.</p><blockquote>«В&nbsp;детстве у&nbsp;меня не&nbsp;было детства. Отец обращался со&nbsp;мной как с&nbsp;солдатом».<span class="attrib">Из&nbsp;письма брату</span></blockquote><span class="tl-tag">Таганрог</span><span class="tl-tag">Гимназия</span><span class="tl-tag">Лавка отца</span><span class="tl-tag">Театр</span><span class="tl-tag">Репетиторство</span></div></div>
+    <div class="tl-item"><div class="tl-year">1879–<br>1888</div><div class="tl-content"><h3>Москва. Медицина и&nbsp;Антоша Чехонте</h3><p>В&nbsp;1879 году поступил на&nbsp;<strong>медицинский факультет Московского университета</strong>. Семья жила впроголодь, и&nbsp;студент Чехов стал её кормильцем: писал короткие юмористические рассказы для журналов «Стрекоза», «Будильник», «Осколки».</p><p>Псевдонимы: <em>Антоша Чехонте</em>, <em>Человек без селезёнки</em>, <em>Брат моего брата</em>. За&nbsp;эти годы — <strong>более 300 рассказов</strong>. В&nbsp;1886 году вышел сборник «Пёстрые рассказы», а&nbsp;в&nbsp;редакцию пришло письмо от Дмитрия Григоровича: «У&nbsp;вас настоящий талант» — Чехов называл его «дороже всякого диплома».</p><p>Летом 1885 и&nbsp;1886 годов он практиковал как врач в&nbsp;Воскресенске и&nbsp;Звенигороде: лечил крестьян, присутствовал на&nbsp;вскрытиях, собирал наблюдения, которые позже станут рассказами и&nbsp;повестью «Палата №&nbsp;6».</p><blockquote>«Медицина — моя законная жена, а&nbsp;литература — любовница».<span class="attrib">Из&nbsp;письма А.&nbsp;С.&nbsp;Суворину, 1888</span></blockquote><span class="tl-tag">Медицина</span><span class="tl-tag">«Осколки»</span><span class="tl-tag">Антоша Чехонте</span><span class="tl-tag">Григорович</span></div></div>
+    <div class="tl-item"><div class="tl-year">1888–<br>1892</div><div class="tl-content"><h3>Петербург. Признание и&nbsp;Сахалин</h3><p>Повесть <strong>«Степь»</strong> открыла читателю «большого» Чехова; сборник «В сумерках» удостоен <strong>Пушкинской премии</strong> (1888), пьеса «Иванов» поставлена в&nbsp;Петербурге.</p><p>В&nbsp;апреле 1890 года — отъезд <strong>на&nbsp;Сахалин</strong> через всю Сибирь. Три месяца на&nbsp;острове: перепись около 10&nbsp;тысяч каторжан и&nbsp;поселенцев, разговоры с&nbsp;детьми и&nbsp;женщинами, изучение сахалинских тюрем. Обратно — морем, через Гонконг и&nbsp;Сингапур: единственное большое морское путешествие его жизни.</p><p>Итог — книга <strong>«Остров Сахалин»</strong> (1893–1894): не&nbsp;беллетристика, а&nbsp;социальное и&nbsp;врачебное исследование, которое потрясло общество и&nbsp;заставило говорить о&nbsp;каторге всю Россию.</p><blockquote>«Сахалин сделал во&nbsp;мне целый переворот».<span class="attrib">Из&nbsp;письма А.&nbsp;С.&nbsp;Суворину</span></blockquote><span class="tl-tag">«Степь»</span><span class="tl-tag">Пушкинская премия</span><span class="tl-tag">Сахалин</span><span class="tl-tag">«Остров Сахалин»</span></div></div>
+    <div class="tl-item"><div class="tl-year">1892–<br>1898</div><div class="tl-content"><h3>Мелихово. Земский врач, школы, расцвет</h3><p>Мелихово под Серпуховом — семь самых насыщенных лет. В&nbsp;холерные 1892–1893 годы Чехов как участковый врач <strong>бесплатно лечил крестьян</strong>, организовал медицинский пункт, добывал деньги на&nbsp;лекарства; построил <strong>три школы</strong>, пожарный сарай, библиотеку; участвовал во&nbsp;всеобщей переписи 1897 года.</p><p>Здесь написаны <strong>«Палата №&nbsp;6»</strong>, «Дом с&nbsp;мезонином», «Моя жизнь», рассказы «маленькой трилогии»: <strong>«Человек в&nbsp;футляре»</strong>, <strong>«Крыжовник»</strong>, <strong>«О любви»</strong>, пьесы <strong>«Чайка»</strong> и&nbsp;<strong>«Дядя Ваня»</strong>.</p><p>Усадьба была полна гостей: писатели, артисты, студенты, крестьяне — за&nbsp;лечением и&nbsp;советом. Сад, огород, больница, школы и&nbsp;письменный стол у&nbsp;окна: Чехов говорил, что именно здесь научился «видеть людей».</p><blockquote>«Если я&nbsp;врач, то мне нужны больные и&nbsp;больница; если я&nbsp;литератор, то мне нужно жить среди людей».<span class="attrib">Из&nbsp;письма А.&nbsp;С.&nbsp;Суворину, 1892</span></blockquote><span class="tl-tag">Мелихово</span><span class="tl-tag">Земский врач</span><span class="tl-tag">3 школы</span><span class="tl-tag">Холера</span></div></div>
+    <div class="tl-item"><div class="tl-year">1898–<br>1904</div><div class="tl-content"><h3>Ялта. Театр, любовь, шедевры</h3><p>Переезд в&nbsp;Ялту, постройка <strong>«Белой дачи»</strong>. <strong>17 декабря 1898</strong> — премьера <strong>«Чайки»</strong> в&nbsp;МХТ, триумф: провалившаяся два года назад пьеса вернулась на&nbsp;сцену живой.</p><p>«Белая дача» стала литературной столицей: здесь гостили Лев Толстой, Максим Горький, Иван Бунин, Куприн, артисты МХТ. Чехов разводил сад — кипарисы, розы, миндаль — и&nbsp;гордился им не&nbsp;меньше, чем пьесами.</p><p>В&nbsp;Ялте написаны <strong>«Дама с&nbsp;собачкой»</strong>, «В овраге», «Архиерей», а&nbsp;затем <strong>«Три сестры»</strong> и&nbsp;<strong>«Вишнёвый сад»</strong>. В&nbsp;1901 году Чехов венчается с&nbsp;<strong>О.&nbsp;Л.&nbsp;Книппер</strong>: их переписка станет одним из&nbsp;самых красивых любовных документальных памятников русской литературы.</p><blockquote>«Музыка играет так тихо, так нежно, и&nbsp;кажется, ещё немного, и&nbsp;мы узнаем, зачем мы живём, зачем страдаем…»<span class="attrib">«Три сестры», 1901</span></blockquote><span class="tl-tag">Ялта</span><span class="tl-tag">МХТ</span><span class="tl-tag">«Три сестры»</span><span class="tl-tag">«Вишнёвый сад»</span><span class="tl-tag">Книппер</span></div></div>
+    <div class="tl-item"><div class="tl-year">1904</div><div class="tl-content"><h3>Баденвейлер. Последний акт</h3><p>17 января — премьера «Вишнёвого сада» в&nbsp;Москве: чествование больного писателя в&nbsp;полном зале. В&nbsp;июне — отъезд в&nbsp;Баденвейлер. <strong>2 (15) июля 1904 года</strong> — последние слова: <em>«Ich sterbe»</em> («Я умираю»). Врач заказал бокал шампанского; Чехов улыбнулся, отпил — и&nbsp;умер.</p><p>Похоронен на&nbsp;Новодевичьем кладбище. Казалось, история закончилась. Но чеховские герои продолжили жить — на&nbsp;сцене, в&nbsp;книгах, в&nbsp;каждом читателе, который узнаёт в&nbsp;них себя.</p><span class="tl-tag">Баденвейлер</span><span class="tl-tag">Ich sterbe</span><span class="tl-tag">Новодевичье кладбище</span></div></div>
+    <div class="tl-item"><div class="tl-year">1904 —<br>наши дни</div><div class="tl-content"><h3>Память. Чехов всегда современный</h3><p>Дома-музеи в&nbsp;Мелихове, Ялте, Таганроге, Москве хранят чеховский мир; силуэт чайки стал эмблемой МХТ; памятники писателю стоят от Таганрога до Баденвейлера; его имя носят город в&nbsp;Подмосковье, театры, улицы, корабли и&nbsp;ледник на&nbsp;Сахалине.</p><p>Рассказы и&nbsp;пьесы переведены более чем на&nbsp;<strong>100 языков</strong>; «Чайка», «Три сестры», «Вишнёвый сад» не&nbsp;сходят с&nbsp;мировых сцен. Чеховская пауза, «подводное течение» и&nbsp;«случайная» деталь стали языком театра и&nbsp;кино XX–XXI веков — от Станиславского до современных режиссёров.</p><p>Каждое поколение находит у&nbsp;Чехова своё: одни — смех, другие — диагноз, третьи — нежность. Поэтому его биография не&nbsp;заканчивается: она продолжается в&nbsp;каждом, кто открывает его книгу.</p><blockquote>«Мы отдохнём… Мы услышим ангелов, мы увидим небо в&nbsp;алмазах…»<span class="attrib">«Дядя Ваня», 1896</span></blockquote><span class="tl-tag">Музеи</span><span class="tl-tag">Эмблема МХТ</span><span class="tl-tag">100+ языков</span><span class="tl-tag">Мировая сцена</span></div></div>
+  </div>
+</section>
+
+<section id="epoch" class="section">
+  <div class="section-header">
+    <div><div class="page-marker">Глава II · epoch</div><div class="section-eyebrow">Эпоха</div><h2>Чехов и&nbsp;его время</h2><p class="section-sub">Пореформенная Россия, Серебряный век, новый театр.</p></div>
+    <div class="section-num">II</div>
+  </div>
+  <div class="epoch-grid">
+    <div class="epoch-card"><svg class="epoch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21h18M5 21V10l7-7 7 7v11M9 21v-7h6v7"/></svg><div class="epoch-year">1861–1894</div><h3>Пореформенная Россия</h3><p>Крестьянская реформа, земство, передвижники. Чехов видит новых «маленьких людей».</p></div>
+    <div class="epoch-card"><svg class="epoch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg><div class="epoch-year">1890–1910</div><h3>Серебряный век</h3><p>Блок, Бунин, Горький, Левитан, Шаляпин. Чехов — между реализмом и&nbsp;модерном.</p></div>
+    <div class="epoch-card"><svg class="epoch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M7 6V4M17 6V4M3 12h18"/></svg><div class="epoch-year">1898</div><h3>МХТ и&nbsp;Станиславский</h3><p>Премьера «Чайки» 17&nbsp;декабря 1898. Подзаголовок «комедия» против «драмы».</p></div>
+    <div class="epoch-card"><svg class="epoch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 7L9 18l-5-5"/></svg><div class="epoch-year">1880–1900</div><h3>Врач и&nbsp;гуманист</h3><p>«Профессия врача — это подвиг». Строительство школ, борьба с&nbsp;холерой.</p></div>
+  </div>
+  <div class="quote-block">
+    <div class="quote-text">«В человеке должно быть всё прекрасно: и&nbsp;лицо, и&nbsp;одежда, и&nbsp;душа, и&nbsp;мысли».</div>
+    <div class="quote-attr">А.&nbsp;П.&nbsp;Чехов, «Дядя Ваня», 1896</div>
+  </div>
+</section>
+
+<section id="works" class="section">
+  <div class="section-header">
+    <div><div class="page-marker">Глава III · works</div><div class="section-eyebrow">Творчество</div><h2>Произведения</h2><p class="section-sub">Нажмите на&nbsp;карточку — откроется окно с&nbsp;отрывком и&nbsp;иллюстрацией.</p></div>
+    <div class="section-num">III</div>
+  </div>
+  <div class="works-grid">
+    <div class="work-card" data-modal="hameleon"><div class="work-cover"><img class="work-cover-img" src="https://i.ibb.co/VWfTLDgL/6815.jpg" alt=""><div class="work-cover-genre">Рассказ · 1882</div><div class="work-cover-title">Хамелеон</div></div><div class="work-info"><h4>«Хамелеон»</h4><div class="work-year">1882</div><div class="work-meta">Очумелов меняет мнение о&nbsp;собаке шесть раз.</div><span class="work-open">Читать отрывок →</span></div></div>
+    <div class="work-card" data-modal="palata"><div class="work-cover"><img class="work-cover-img" src="https://i.ibb.co/s9L6xqYV/Salle-6-Anton-Tchekhov.jpg" alt=""><div class="work-cover-genre">Повесть · 1892</div><div class="work-cover-title">Палата № 6</div></div><div class="work-info"><h4>«Палата № 6»</h4><div class="work-year">1892</div><div class="work-meta">Врач Рагин и&nbsp;Громов. Диагноз интеллигенции.</div><span class="work-open">Читать отрывок →</span></div></div>
+    <div class="work-card" data-modal="futlyar"><div class="work-cover"><img class="work-cover-img" src="https://i.ibb.co/zVfWCggJ/Chelovek-v-futlare-Kukriniksi.jpg" alt=""><div class="work-cover-genre">Рассказ · 1898</div><div class="work-cover-title">Человек в&nbsp;футляре</div></div><div class="work-info"><h4>«Человек в&nbsp;футляре»</h4><div class="work-year">1898</div><div class="work-meta">Учитель Беликов и&nbsp;его футляр.</div><span class="work-open">Читать отрывок →</span></div></div>
+    <div class="work-card" data-modal="dama"><div class="work-cover"><img class="work-cover-img" src="https://i.ibb.co/wFMSKpMY/242-0.webp" alt=""><div class="work-cover-genre">Рассказ · 1899</div><div class="work-cover-title">Дама с&nbsp;собачкой</div></div><div class="work-info"><h4>«Дама с&nbsp;собачкой»</h4><div class="work-year">1899</div><div class="work-meta">Любовь Гурова и&nbsp;Анны Сергеевны.</div><span class="work-open">Читать отрывок →</span></div></div>
+    <div class="work-card" data-modal="chaika"><div class="work-cover"><img class="work-cover-img" src="https://i.ibb.co/pB3k0Ktn/0190aa61-92e8-72a3-bdf8-a288869a85a0.jpg" alt=""><div class="work-cover-genre">Пьеса · 1896</div><div class="work-cover-title">Чайка</div></div><div class="work-info"><h4>«Чайка»</h4><div class="work-year">1896</div><div class="work-meta">Провал в&nbsp;Александринке, триумф в&nbsp;МХТ.</div><span class="work-open">Читать отрывок →</span></div></div>
+    <div class="work-card" data-modal="sestry"><div class="work-cover"><img class="work-cover-img" src="https://allwebs.ru/images/2026/09/19/640e060f7cb036e90ff359b874f38e69.jpg" alt=""><div class="work-cover-genre">Пьеса · 1901</div><div class="work-cover-title">Три сестры</div></div><div class="work-info"><h4>«Три сестры»</h4><div class="work-year">1901</div><div class="work-meta">«Если бы знать…» — тоска по&nbsp;смыслу.</div><span class="work-open">Читать отрывок →</span></div></div>
+    <div class="work-card" data-modal="sad"><div class="work-cover"><img class="work-cover-img" src="https://allwebs.ru/images/2026/09/19/3f9d24b85ecfd49a81d0c3f0cab5b931.webp" alt=""><div class="work-cover-genre">Пьеса · 1903</div><div class="work-cover-title">Вишнёвый сад</div></div><div class="work-info"><h4>«Вишнёвый сад»</h4><div class="work-year">1903</div><div class="work-meta">Комедия или драма? Последняя пьеса.</div><span class="work-open">Читать отрывок →</span></div></div>
+    <div class="work-card" data-modal="nevesta"><div class="work-cover"><img class="work-cover-img" src="https://allwebs.ru/images/2026/09/19/94f92c062872543ddc6ba64bd8916c3e.jpg" alt=""><div class="work-cover-genre">Рассказ · 1903</div><div class="work-cover-title">Невеста</div></div><div class="work-info"><h4>«Невеста»</h4><div class="work-year">1903</div><div class="work-meta">«Весна будет, а&nbsp;меня не&nbsp;будет».</div><span class="work-open">Читать отрывок →</span></div></div>
+  </div>
+</section>
+
+<section id="gallery" class="section">
+  <div class="section-header">
+    <div><div class="page-marker">Глава IV · gallery</div><div class="section-eyebrow">Галерея</div><h2>Чехов в&nbsp;красках и&nbsp;лицах</h2><p class="section-sub">Портреты, места, иллюстрации, афиши.</p></div>
+    <div class="section-num">IV</div>
+  </div>
+  <div class="gallery-mosaic">
+    <div class="gal gal-1" data-modal="gal-portret"><img class="gal-bg" src="https://i.ibb.co/YFFtq6z1/dd1e0cbfa4c4f595301f74c76178db8c-x1.jpg" alt=""><div class="gal-content"><div class="gal-label">Портрет</div><div class="gal-title">А.&nbsp;П.&nbsp;Чехов</div></div></div>
+    <div class="gal gal-2" data-modal="gal-dama"><img class="gal-bg" src="https://i.ibb.co/wFMSKpMY/242-0.webp" alt=""><div class="gal-content"><div class="gal-label">Иллюстрация</div><div class="gal-title">«Дама с&nbsp;собачкой»</div></div></div>
+    <div class="gal gal-3" data-modal="gal-chaika"><img class="gal-bg" src="https://i.ibb.co/pB3k0Ktn/0190aa61-92e8-72a3-bdf8-a288869a85a0.jpg" alt=""><div class="gal-content"><div class="gal-label">Афиша</div><div class="gal-title">«Чайка», МХТ, 1898</div></div></div>
+    <div class="gal gal-4" data-modal="gal-sestry"><img class="gal-bg" src="https://allwebs.ru/images/2026/09/19/640e060f7cb036e90ff359b874f38e69.jpg" alt=""><div class="gal-content"><div class="gal-label">Иллюстрация</div><div class="gal-title">«Три сестры»</div></div></div>
+    <div class="gal gal-5" data-modal="gal-sad"><img class="gal-bg" src="https://allwebs.ru/images/2026/09/19/3f9d24b85ecfd49a81d0c3f0cab5b931.webp" alt=""><div class="gal-content"><div class="gal-label">Иллюстрация</div><div class="gal-title">«Вишнёвый сад»</div></div></div>
+  </div>
+</section>
+
+<section id="media" class="section">
+  <div class="section-header">
+    <div><div class="page-marker">Глава V · media</div><div class="section-eyebrow">Медиатека</div><h2>Спектакли и&nbsp;аудиокниги</h2><p class="section-sub">Нажмите на&nbsp;карточку, чтобы открыть видео или аудио во&nbsp;встроенном плеере Rutube.</p></div>
+    <div class="section-num">V</div>
+  </div>
+  <div class="media-grid">
+    <div class="media-card" data-modal="m-chaika"><div class="media-thumb video"><img class="media-thumb-bg" src="https://i.ibb.co/pB3k0Ktn/0190aa61-92e8-72a3-bdf8-a288869a85a0.jpg" alt=""><svg class="media-thumb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="6 4 20 12 6 20"/></svg><span class="duration">3:18</span><div class="play-badge"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20"/></svg></div></div><div class="media-info"><div class="tag">Спектакль</div><h3>«Чайка», МХАТ им. Чехова, 2004</h3><p>Режиссёрская редакция Н.&nbsp;Скорика.</p><span class="media-open">Смотреть →</span></div></div>
+    <div class="media-card" data-modal="m-doc"><div class="media-thumb photo"><img class="media-thumb-bg" src="https://i.ibb.co/YFFtq6z1/dd1e0cbfa4c4f595301f74c76178db8c-x1.jpg" alt=""><svg class="media-thumb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M17 10l4-2v8l-4-2"/></svg><span class="duration">26:00</span><div class="play-badge"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20"/></svg></div></div><div class="media-info"><div class="tag">Документальное</div><h3>«Под парусом мечты. Серия 1»</h3><p>Документальный сериал о&nbsp;путешествии Чехова на&nbsp;Сахалин.</p><span class="media-open">Смотреть →</span></div></div>
+    <div class="media-card" data-modal="m-audio-dama"><div class="media-thumb audio"><img class="media-thumb-bg" src="https://i.ibb.co/wFMSKpMY/242-0.webp" alt=""><svg class="media-thumb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h3l3-9 6 18 3-9h3"/></svg><span class="duration">12:40</span><div class="play-badge"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20"/></svg></div></div><div class="media-info"><div class="tag">Аудиокнига</div><h3>«Дама с&nbsp;собачкой» — радиоспектакль</h3><p>Л.&nbsp;Кулагин, И.&nbsp;Костолевский, Е.&nbsp;Крюкова.</p><span class="media-open">Слушать →</span></div></div>
+    <div class="media-card" data-modal="m-sad"><div class="media-thumb video"><img class="media-thumb-bg" src="https://allwebs.ru/images/2026/09/19/3f9d24b85ecfd49a81d0c3f0cab5b931.webp" alt=""><svg class="media-thumb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="6 4 20 12 6 20"/></svg><span class="duration">1:34:00</span><div class="play-badge"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20"/></svg></div></div><div class="media-info"><div class="tag">Спектакль</div><h3>«Вишнёвый сад», МХТ (2012)</h3><p>Реж. А.&nbsp;Шапиро. Р.&nbsp;Литвинова, А.&nbsp;Смоляков.</p><span class="media-open">Смотреть →</span></div></div>
+    <div class="media-card" data-modal="m-letters"><div class="media-thumb audio"><img class="media-thumb-bg" src="https://i.ibb.co/zVfWCggJ/Chelovek-v-futlare-Kukriniksi.jpg" alt=""><svg class="media-thumb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg><span class="duration">8:25</span><div class="play-badge"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20"/></svg></div></div><div class="media-info"><div class="tag">Аудиокнига</div><h3>«Человек в&nbsp;футляре» — пересказ</h3><p>Аудиоверсия рассказа на&nbsp;Rutube.</p><span class="media-open">Слушать →</span></div></div>
+  </div>
+</section>
+
+<!-- РАЗДЕЛ: ХРИСТИАНСКИЕ ОБРАЗЫ -->
+<section id="christian-images" class="section">
+  <div class="section-header">
+    <div>
+      <div class="page-marker">Глава VIII · christian</div>
+      <div class="section-eyebrow">Христианские образы</div>
+      <h2>Христианские образы в&nbsp;русской литературе</h2>
+      <p class="section-sub">Глубочайший разбор библейских сюжетов, символов и образов в произведениях Чехова. Простым языком о самом важном.</p>
+    </div>
+    <div class="section-num">VIII</div>
+  </div>
+  
+  <div class="ency-note">
+    <strong>Почему Чехов обращался к христианским образам?</strong> 
+    <p style="margin-top: 10px; font-size: 15px; line-height: 1.7;">Антон Павлович Чехов вырос в глубоко религиозной семье — его отец был регентом церковного хора, и будущий писатель с детства знал церковную службу наизусть. Даже став врачом и известным литератором, Чехов не перестал думать о душе. Он редко писал прямо о Боге, но его герои постоянно ищут правду, страдают от одиночества и ищут прощения. В этом разделе мы посмотрим, как великие христианские истины — вера, надежда, любовь и всепрощение — отражаются в трех знаменитых произведениях Чехова. Вы узнаете, как библейские сюжеты помогают понять поступки героев.</p>
+  </div>
+
+  <div class="epoch-grid">
+    <!-- Карточка 1 -->
+    <div class="epoch-card" data-christian="student" style="cursor:pointer;">
+      <svg class="epoch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v20M2 12h20"/></svg>
+      <div class="epoch-year">Рассказ · 1894</div>
+      <h3>«Студент»</h3>
+      <p>Образ апостола Петра. Как библейское предательство и раскаяние меняют жизнь студента.</p>
+      <span class="work-open" style="margin-top:14px; display:inline-block;">Открыть материал →</span>
+    </div>
+    
+    <!-- Карточка 2 -->
+    <div class="epoch-card" data-christian="arhierey" style="cursor:pointer;">
+      <svg class="epoch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      <div class="epoch-year">Рассказ · 1902</div>
+      <h3>«Архиерей»</h3>
+      <p>Образ Христа и Лазарева суббота. Почему даже священник может быть одиноким.</p>
+      <span class="work-open" style="margin-top:14px; display:inline-block;">Открыть материал →</span>
+    </div>
+
+    <!-- Карточка 3 -->
+    <div class="epoch-card" data-christian="vovrage" style="cursor:pointer;">
+      <svg class="epoch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+      <div class="epoch-year">Повесть · 1900</div>
+      <h3>«В овраге»</h3>
+      <p>Образ Богородицы и всепрощение. Как простая женщина побеждает зло.</p>
+      <span class="work-open" style="margin-top:14px; display:inline-block;">Открыть материал →</span>
+    </div>
+  </div>
+
+  <!-- СРАВНИТЕЛЬНАЯ ТАБЛИЦА -->
+  <div class="ency-note" style="margin-top:40px; background:var(--paper); border-left-color:var(--accent);">
+    <h3 style="font-family:'DM Serif Display',serif; font-size:24px; margin-bottom:14px;">Общий христианский каркас трёх рассказов</h3>
+    <div style="overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse; font-size:14px; background:var(--bg); border-radius:10px; overflow:hidden; border:1px solid var(--line);">
+        <thead>
+          <tr style="background:var(--bg-deep);">
+            <th style="padding:12px 16px; text-align:left; border-bottom:1px solid var(--line);">Рассказ</th>
+            <th style="padding:12px 16px; text-align:left; border-bottom:1px solid var(--line);">Ключевой христианский образ</th>
+            <th style="padding:12px 16px; text-align:left; border-bottom:1px solid var(--line);">Евангельская основа</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:12px 16px; border-bottom:1px solid var(--line); font-weight:600;">«Студент»</td>
+            <td style="padding:12px 16px; border-bottom:1px solid var(--line);">«Связь времён», правда и красота Евангелия</td>
+            <td style="padding:12px 16px; border-bottom:1px solid var(--line);">Отречение и раскаяние Петра</td>
+          </tr>
+          <tr>
+            <td style="padding:12px 16px; border-bottom:1px solid var(--line); font-weight:600;">«Архиерей»</td>
+            <td style="padding:12px 16px; border-bottom:1px solid var(--line);">Смирение и кротость перед лицом смерти</td>
+            <td style="padding:12px 16px; border-bottom:1px solid var(--line);">«Да будет воля Твоя», блаженство кротких</td>
+          </tr>
+          <tr>
+            <td style="padding:12px 16px; border-bottom:1px solid var(--line); font-weight:600;">«В овраге»</td>
+            <td style="padding:12px 16px; border-bottom:1px solid var(--line);">Праведница-мученица, победа духа над злом</td>
+            <td style="padding:12px 16px; border-bottom:1px solid var(--line);">«Блаженны кроткие», непротивление злу</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:16px; font-style:italic; font-size:14px; color:var(--ink-soft);">Во всех трёх рассказах Чехов показывает: христианские образы — не абстракция, а живая сила, которая отзывается в слезе вдовы у костра, в тоске архиерея по матери, в тихой песне Липы на большой дороге.</p>
+  </div>
+
+</section>
+
+<section id="tasks" class="section">
+  <div class="section-header">
+    <div><div class="page-marker">Глава VI · tasks</div><div class="section-eyebrow">Задания</div><h2>Самостоятельная работа</h2><p class="section-sub">12 заданий: тесты, аналитика, творчество и&nbsp;проекты — включая задания по&nbsp;энциклопедии «Гений места» и христианским образам.</p></div>
+    <div class="section-num">VI</div>
+  </div>
+  <div class="task-tabs">
+    <button class="task-tab active" data-type="all">Все задания</button>
+    <button class="task-tab" data-type="test">Тесты</button>
+    <button class="task-tab" data-type="analytic">Аналитические</button>
+    <button class="task-tab" data-type="creative">Творческие</button>
+    <button class="task-tab" data-type="project">Проекты</button>
+  </div>
+  <div class="task-list">
+    <div class="task" data-type="test" data-task="t01"><div class="task-num">01</div><div class="task-text"><h4>Блиц-тест «Знаток Чехова»</h4><p>10 вопросов с&nbsp;мгновенной проверкой.</p></div><span class="task-badge test">Тест</span></div>
+    <div class="task" data-type="analytic" data-task="t02"><div class="task-num">02</div><div class="task-text"><h4>Анализ пейзажа в&nbsp;«Даме с&nbsp;собачкой»</h4><p>Ялта vs Москва.</p></div><span class="task-badge analytic">Аналитика</span></div>
+    <div class="task" data-type="analytic" data-task="t03"><div class="task-num">03</div><div class="task-text"><h4>«Человек в&nbsp;футляре» и&nbsp;«Крыжовник»</h4><p>Тема «футлярности».</p></div><span class="task-badge analytic">Аналитика</span></div>
+    <div class="task" data-type="creative" data-task="t04"><div class="task-num">04</div><div class="task-text"><h4>Миниатюра «В&nbsp;духе Чехова»</h4><p>Рассказ 200–300&nbsp;слов.</p></div><span class="task-badge creative">Творческое</span></div>
+    <div class="task" data-type="creative" data-task="t05"><div class="task-num">05</div><div class="task-text"><h4>Инсценировка «Дяди Вани»</h4><p>Группа 3–4&nbsp;чел., видео 2–3&nbsp;мин.</p></div><span class="task-badge creative">Творческое</span></div>
+    <div class="task" data-type="project" data-task="t06"><div class="task-num">06</div><div class="task-text"><h4>Карта чеховских мест России</h4><p>Google My&nbsp;Maps.</p></div><span class="task-badge project">Проект</span></div>
+    <div class="task" data-type="project" data-task="t07"><div class="task-num">07</div><div class="task-text"><h4>«Чехов и&nbsp;медицина»</h4><p>Исследование.</p></div><span class="task-badge project">Проект</span></div>
+    <div class="task" data-type="test" data-task="t08"><div class="task-num">08</div><div class="task-text"><h4>Кроссворд «Чеховские имена»</h4><p>8 вопросов.</p></div><span class="task-badge test">Тест</span></div>
+    <div class="task" data-type="test" data-task="t09"><div class="task-num">09</div><div class="task-text"><h4>Тест «Гений места»</h4><p>8 вопросов по&nbsp;энциклопедии.</p></div><span class="task-badge test">Тест</span></div>
+    <div class="task" data-type="analytic" data-task="t10"><div class="task-num">10</div><div class="task-text"><h4>«Текст и&nbsp;география»</h4><p>Место как персонаж и&nbsp;как документ.</p></div><span class="task-badge analytic">Аналитика</span></div>
+    <div class="task" data-type="creative" data-task="t11"><div class="task-num">11</div><div class="task-text"><h4>«Открытка из&nbsp;места»</h4><p>80–120 слов от имени автора или героя.</p></div><span class="task-badge creative">Творческое</span></div>
+    <div class="task" data-type="project" data-task="t12"><div class="task-num">12</div><div class="task-text"><h4>«Гений своего места»</h4><p>Мини-статья энциклопедии по&nbsp;6 пунктам.</p></div><span class="task-badge project">Проект</span></div>
+  </div>
+</section>
+
+<section id="encyclopedia" class="section">
+  <div class="section-header">
+    <div><div class="page-marker">Глава VII · encyclopedia</div><div class="section-eyebrow">Электронная энциклопедия</div><h2>«Гений места»</h2><p class="section-sub">Шесть мест, которые создали Чехова — и&nbsp;которые он создал сам. Нажмите на&nbsp;карточку, чтобы открыть статью: нарратив, хроника, деталь, художественный текст, задания и&nbsp;мини-тест.</p></div>
+    <div class="section-num">VII</div>
+  </div>
+  <div class="ency-note">
+    Энциклопедия «Гений места» (genius loci) построена по&nbsp;принципу локального текста: каждое место — не&nbsp;фон, а&nbsp;соавтор произведений. Каждая статья содержит: <strong>① образ места</strong>, <strong>② историко-географическую справку</strong>, <strong>③ связь с&nbsp;событиями и&nbsp;творчеством личности</strong>, <strong>④ значение для русской и&nbsp;мировой культуры</strong>, <strong>⑤ значение для современной русской культуры</strong>, <strong>⑥ задания для обучающихся</strong> — плюс хронику места, деталь и&nbsp;мини-тест.
+    <div class="ency-chips">
+      <span class="tl-tag">Текст</span><span class="tl-tag">Иллюстрации</span><span class="tl-tag">Видео</span><span class="tl-tag">Аудио</span><span class="tl-tag">Художественные тексты</span><span class="tl-tag">Вопросы и&nbsp;задания</span><span class="tl-tag">Мини-тесты</span>
+    </div>
+  </div>
+  <div class="ency-note" style="border-left-color:var(--accent);margin-top:-14px;">
+    <strong>Маршрут работы со статьёй:</strong> прочитайте нарратив и&nbsp;хронику → рассмотрите деталь и&nbsp;художественный текст → выполните задания блока ⑥ → пройдите мини-тест → создайте собственную статью о&nbsp;своём месте (задание&nbsp;12).
+  </div>
+  <div class="place-grid">
+    <div class="place-card" data-ency="taganrog"><img src="https://i.ibb.co/VWfTLDgL/6815.jpg" alt=""><div class="place-info"><div class="place-region">Азовское море · основан 1698</div><h3>Таганрог</h3><div class="place-years">1860–1879 · детство и&nbsp;становление</div></div></div>
+    <div class="place-card" data-ency="moscow"><img src="https://allwebs.ru/images/2026/09/19/640e060f7cb036e90ff359b874f38e69.jpg" alt=""><div class="place-info"><div class="place-region">Столица · университет · МХТ</div><h3>Москва</h3><div class="place-years">1879–1890-е · профессия и&nbsp;призвание</div></div></div>
+    <div class="place-card" data-ency="melihovo"><img src="https://i.ibb.co/pB3k0Ktn/0190aa61-92e8-72a3-bdf8-a288869a85a0.jpg" alt=""><div class="place-info"><div class="place-region">Подмосковье · усадьба</div><h3>Мелихово</h3><div class="place-years">1892–1899 · врач, школы, «Чайка»</div></div></div>
+    <div class="place-card" data-ency="yalta"><img src="https://i.ibb.co/wFMSKpMY/242-0.webp" alt=""><div class="place-info"><div class="place-region">Крым · южный берег</div><h3>Ялта</h3><div class="place-years">1898–1904 · «Белая дача», «Дама с&nbsp;собачкой»</div></div></div>
+    <div class="place-card" data-ency="sakhalin"><img src="https://i.ibb.co/s9L6xqYV/Salle-6-Anton-Tchekhov.jpg" alt=""><div class="place-info"><div class="place-region">Дальний Восток · остров каторги</div><h3>Сахалин</h3><div class="place-years">1890 · путешествие и&nbsp;книга</div></div></div>
+    <div class="place-card" data-ency="badenweiler"><img src="https://i.ibb.co/YFFtq6z1/dd1e0cbfa4c4f595301f74c76178db8c-x1.jpg" alt=""><div class="place-info"><div class="place-region">Германия · Шварцвальд</div><h3>Баденвейлер</h3><div class="place-years">1904 · последний курорт и&nbsp;память</div></div></div>
+  </div>
+  <div class="quote-block">
+    <div class="quote-text">«Гений места» — это не&nbsp;декорация, а&nbsp;соавтор: место входит в&nbsp;человека, человек — в&nbsp;место.</div>
+    <div class="quote-attr">Из&nbsp;концепции энциклопедии</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand"><h3>Интерактивный музей<br>А.&nbsp;П.&nbsp;Чехова</h3><p>ЭОР для&nbsp;уроков литературы 9–11&nbsp;классов. Google Sites. Включает энциклопедию «Гений места» и&nbsp;раздел «Христианские образы».</p></div>
+    <div><h4>Разделы</h4><ul><li><a href="#biography">Биография</a></li><li><a href="#epoch">Эпоха</a></li><li><a href="#works">Творчество</a></li><li><a href="#gallery">Галерея</a></li><li><a href="#media">Медиатека</a></li><li><a href="#encyclopedia">Энциклопедия</a></li><li><a href="#christian-images">Христианские образы</a></li><li><a href="#tasks">Задания</a></li></ul></div>
+    <div><h4>Ресурсы</h4><ul><li><a href="https://ru.wikisource.org/wiki/Чехов,_Антон_Павлович" target="_blank" rel="noopener">Сочинения</a></li><li><a href="https://ru.wikipedia.org/wiki/Чехов,_Антон_Павлович" target="_blank" rel="noopener">Википедия</a></li></ul></div>
+    <div><h4>Обратная связь</h4><ul><li><a data-feedback="teacher">Форма для учителя</a></li><li><a data-feedback="student">Форма для ученика</a></li><li><a data-feedback="error">Сообщить об ошибке</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><div>© 2024–2026 · Проект учителя литературы.</div><div>Google Sites · 9–11 классы</div></div>
+</footer>
+
+<div class="modal-overlay" id="modal" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true"><button class="modal-close" id="modalClose">×</button><div class="modal-body" id="modalBody"></div></div></div>
+<div class="lightbox" id="lightbox"><button class="lightbox-close" id="lightboxClose">×</button><img id="lightboxImg" src="" alt=""><div class="lightbox-caption" id="lightboxCaption"></div></div>
+
+<!-- ДАЛЬШЕ ИДЕТ БЛОК <script> -->
+ <script>
+var FEEDBACK_EMAIL = 'your.email@example.com';
+
+var PHOTOS = {
+  portrait:  'https://i.ibb.co/YFFtq6z1/dd1e0cbfa4c4f595301f74c76178db8c-x1.jpg',
+  hameleon:  'https://i.ibb.co/VWfTLDgL/6815.jpg',
+  palata:    'https://i.ibb.co/s9L6xqYV/Salle-6-Anton-Tchekhov.jpg',
+  futlyar:   'https://i.ibb.co/zVfWCggJ/Chelovek-v-futlare-Kukriniksi.jpg',
+  dama:      'https://i.ibb.co/wFMSKpMY/242-0.webp',
+  chaika:    'https://i.ibb.co/pB3k0Ktn/0190aa61-92e8-72a3-bdf8-a288869a85a0.jpg',
+  sestry:    'https://allwebs.ru/images/2026/09/19/640e060f7cb036e90ff359b874f38e69.jpg',
+  sad:       'https://allwebs.ru/images/2026/09/19/3f9d24b85ecfd49a81d0c3f0cab5b931.webp',
+  nevesta:   'https://allwebs.ru/images/2026/09/19/94f92c062872543ddc6ba64bd8916c3e.jpg',
+  student_new: 'https://i.ibb.co/5Wb1CG6Q/i-7.jpg',
+  arhierey_new: 'https://i.ibb.co/60SZNrnb/IMG-20261109-153022.jpg',
+  ovrag_new: 'https://i.ibb.co/chx5QpQh/i-9.jpg'
+};
+
+var contentData={
+  hameleon:{eyebrow:'Рассказ · 1882',title:'Хамелеон',sub:'А. П. Чехов · «Осколки», 1884',tags:['Сатира','Юмор'],excerpt:'«Через базарную площадь идёт полицейский надзиратель Очумелов в новой шинели и с узелком в руке…»',note:'Очумелов меняет мнение о собаке, укусившей Хрюкина, шесть раз.',photoKey:'hameleon',imageCaption:'Иллюстрация к рассказу',links:[{label:'Полный текст (Викитека)',url:'https://ru.wikisource.org/wiki/Хамелеон_(Чехов)',primary:true}]},
+  palata:{eyebrow:'Повесть · 1892',title:'Палата № 6',sub:'А. П. Чехов · «Русская мысль», 1892',tags:['Повесть','Философия'],excerpt:'«В больничном дворе стоит небольшой флигель, окружённый целым лесом репейника, крапивы и дикой конопли…»',note:'Врач Рагин и душевнобольной Громов спорят о смысле страдания.',photoKey:'palata',imageCaption:'Иллюстрация к повести',links:[{label:'Полный текст (Викитека)',url:'https://ru.wikisource.org/wiki/Палата_№_6_(Чехов)',primary:true}]},
+  futlyar:{eyebrow:'Рассказ · 1898',title:'Человек в футляре',sub:'«Маленькая трилогия», 1898',tags:['Рассказ','Сатира'],excerpt:'«На самом краю села Мироносицкого, в сарае старосты Прокофия, расположились на ночлег запоздавшие охотники…»',note:'Учитель греческого языка Беликов ходит с зонтом в чехле, в галошах и тёплом пальто «в любую погоду».',photoKey:'futlyar',imageCaption:'Кукрыниксы. Иллюстрация',links:[{label:'Полный текст (Викитека)',url:'https://ru.wikisource.org/wiki/Человек_в_футляре_(Чехов)',primary:true}]},
+  dama:{eyebrow:'Рассказ · 1899',title:'Дама с собачкой',sub:'А. П. Чехов · «Русская мысль», 1899',tags:['Рассказ','Любовь'],excerpt:'«Говорили, что на набережной появилось новое лицо: дама с собачкой…»',note:'Курортный роман Гурова и Анны Сергеевны превращается в настоящее, мучительное и неразрешимое чувство.',photoKey:'dama',imageCaption:'Иллюстрация к рассказу',links:[{label:'Полный текст (Викитека)',url:'https://ru.wikisource.org/wiki/Дама_с_собачкой_(Чехов)',primary:true}]},
+  chaika:{eyebrow:'Пьеса · 1896',title:'Чайка',sub:'Комедия в 4 действиях · 1896',tags:['Пьеса','Театр'],excerpt:'ТРЕПЛЕВ. …Нужны новые формы. Новые формы нужны, а если их нет, то лучше ничего не нужно!',note:'История любви, искусства и одиночества. Провал в Александринке, триумф в МХТ.',photoKey:'chaika',imageCaption:'Иллюстрация к пьесе',video:'f8d3708f34ab1f7b49490c782fcbc67d',links:[{label:'Полный текст (Викитека)',url:'https://ru.wikisource.org/wiki/Чайка_(Чехов)',primary:true}]},
+  sestry:{eyebrow:'Пьеса · 1901',title:'Три сестры',sub:'Драма в 4 действиях · МХТ, 1901',tags:['Пьеса','Драма'],excerpt:'ИРИНА. Уехать в Москву! Продать дом, покончить всё здесь и — в Москву…',note:'Три сестры мечтают вернуться в Москву. «Если бы знать, если бы знать…»',photoKey:'sestry',imageCaption:'Иллюстрация к пьесе',video:'67fb1bec762546661f1343f8b6e6b750',links:[{label:'Полный текст (Викитека)',url:'https://ru.wikisource.org/wiki/Три_сестры_(Чехов)',primary:true}]},
+  sad:{eyebrow:'Пьеса · 1903',title:'Вишнёвый сад',sub:'Комедия в 4 действиях · МХТ, 1904',tags:['Пьеса','Финал'],excerpt:'ЛОПАХИН. Имение продано. Я купил. …Вишнёвый сад теперь мой! Мой!',note:'Последняя пьеса Чехова — «комедия», как настаивал автор, — и в то же время трагедия о конце целой эпохи.',photoKey:'sad',imageCaption:'Иллюстрация к пьесе',video:'bcef0c1c0b5a60d8e96b0646e4121279',links:[{label:'Полный текст (Викитека)',url:'https://ru.wikisource.org/wiki/Вишнёвый_сад_(Чехов)',primary:true}]},
+  nevesta:{eyebrow:'Рассказ · 1903',title:'Невеста',sub:'Последний законченный рассказ, 1903',tags:['Рассказ','Итог'],excerpt:'«Уже май, деревья покрыты листвой, в саду поют соловьи…»',note:'«Весна будет, а меня не будет» — лирический итог всей чеховской прозы.',photoKey:'nevesta',imageCaption:'Иллюстрация к рассказу',links:[{label:'Полный текст (Викитека)',url:'https://ru.wikisource.org/wiki/Невеста_(Чехов)',primary:true}]},
+  'gal-portret':{eyebrow:'Портрет',title:'А. П. Чехов',sub:'Портрет писателя',photoKey:'portrait',imageCaption:'А. П. Чехов',excerpt:'Портрет писателя, вошедший в классическую иконографию.',note:'Один из самых узнаваемых образов Чехова.'},
+  'gal-dama':{eyebrow:'Иллюстрация',title:'«Дама с собачкой»',sub:'Набережная Ялты',photoKey:'dama',imageCaption:'Иллюстрация к рассказу',excerpt:'Набережная Ялты — место встречи Гурова и Анны Сергеевны.',note:'Рассказ считается поворотным в мировой прозе.'},
+  'gal-chaika':{eyebrow:'Афиша · 1898',title:'Премьера «Чайки»',sub:'17 декабря 1898 · МХТ',photoKey:'chaika',imageCaption:'Иллюстрация к пьесе',excerpt:'Провалившаяся два года назад «Чайка» была возрождена Станиславским и Немировичем-Данченко.',note:'После премьеры силуэт чайки стал эмблемой МХТ.'},
+  'gal-sestry':{eyebrow:'Иллюстрация',title:'«Три сестры»',sub:'1901 · МХТ',photoKey:'sestry',imageCaption:'Иллюстрация к пьесе',excerpt:'Ольга, Маша, Ирина — мечта о Москве.',note:'«Если бы знать, если бы знать…»'},
+  'gal-sad':{eyebrow:'Иллюстрация',title:'«Вишнёвый сад»',sub:'1903 · МХТ',photoKey:'sad',imageCaption:'Иллюстрация к пьесе',excerpt:'Последняя пьеса Чехова.',note:'Силуэт чайки — эмблема МХТ.'},
+  'm-chaika':{eyebrow:'Видео · Спектакль',title:'«Чайка», МХАТ им. Чехова',sub:'Реж. Н. Скорик · 2004',photoKey:'chaika',imageCaption:'Спектакль',excerpt:'Сцена в саду. Нина Заречная и Треплёв.',video:'f8d3708f34ab1f7b49490c782fcbc67d',links:[{label:'Смотреть на Rutube',url:'https://rutube.ru/video/f8d3708f34ab1f7b49490c782fcbc67d/',primary:true}]},
+  'm-doc':{eyebrow:'Видео · Документальное',title:'«Под парусом мечты»',sub:'Фильм о путешествии на Сахалин',photoKey:'portrait',imageCaption:'А. П. Чехов',excerpt:'Документальный сериал о путешествии Чехова на Сахалин.',video:'fab12c8b009ac924c916ef1b576cbb3e',links:[{label:'Смотреть на Rutube',url:'https://rutube.ru/video/fab12c8b009ac924c916ef1b576cbb3e/',primary:true}]},
+  'm-audio-dama':{eyebrow:'Аудиокнига',title:'«Дама с собачкой»',sub:'Радиоспектакль · 12:40',photoKey:'dama',imageCaption:'Иллюстрация к рассказу',excerpt:'Классическое чтение рассказа.',audioNote:'Аудиоверсия — на Rutube',links:[{label:'Слушать на Rutube',url:'https://rutube.ru/video/587374ce1c9c4bb74352314b721bdbea/',primary:true}]},
+  'm-sad':{eyebrow:'Видео · Спектакль',title:'«Вишнёвый сад»',sub:'МХТ им. Чехова · Реж. А. Шапиро',photoKey:'sad',imageCaption:'Иллюстрация к пьесе',excerpt:'Рената Литвинова (Раневская), Андрей Смоляков (Лопахин).',video:'bcef0c1c0b5a60d8e96b0646e4121279',links:[{label:'Смотреть на Rutube',url:'https://rutube.ru/video/bcef0c1c0b5a60d8e96b0646e4121279/',primary:true}]},
+  'm-letters':{eyebrow:'Аудио · Пересказ',title:'«Человек в футляре»',sub:'Аудиоверсия · 8:25',photoKey:'futlyar',imageCaption:'Иллюстрация к рассказу',excerpt:'Пересказ ключевых эпизодов рассказа о Беликове.',audioNote:'Аудиоверсия — на Rutube',links:[{label:'Слушать на Rutube',url:'https://rutube.ru/video/ffd107a00bce8421576f2aa30ae4e1f6/',primary:true}]}
+};
+
+var encycData={
+  taganrog:{eyebrow:'Энциклопедия «Гений места» · статья 1',title:'Таганрог',sub:'Порт на Азовском море · основан в 1698 году по указу Петра I',photoKey:'hameleon',imageCaption:'Провинциальная площадь. Иллюстрация к «Хамелеону»',intro:'Каждый «гений места» начинается с улицы, по которой мальчик бежит в гимназию. Для Чехова такой улицей стала Полицейская в Таганроге: дом с облупленной краской, лавка с запахом керосина и корицы, ночной хор, где у детей срываются голоса. Место, подарившее ему и материал для смеха, и боль, из которой позже вырастет «Человек в футляре».',geo:['Таганрог — город-порт на берегу Таганрогского залива Азовского моря, основанный в 1698 году по указу Петра I как первая военно-морская гавань России. Позже — вольный порт и один из крупнейших торговых юга: хлеб, шерсть, кожа, итальянские и греческие купеческие кварталы, базарная суета и тишина провинциальных улиц.','К моменту рождения Чехова Таганрог — город гимназий, публичной библиотеки и театра с собственной труппой. Но за фасадом благополучного порта прячется быт бедного провинциального города: заборы до горизонта, пыль, зной, скука «до хочется выть» — тот самый «город С.», который Чехов пронесёт через всю жизнь и превратит в общий образ провинциальной России.'],chekhov:['Здесь 17 (29) января 1860 года родился Антон Чехов — третий из шести детей купца Павла Егоровича. Дом на Полицейской улице, отцовская лавка, где дети стоят за прилавком с рассвета, церковный хор, где отец-регент требует идеального пения, гимназия, в которой Антон учится посредственно, но читает запоем.','В тринадцать лет — оперетта «Прекрасная Елена» в таганрогском театре: с этого вечера сцена становится любовью на всю жизнь. Дома — спектакли, рукописный журнал «Заика», карикатуры на учителей и соседей: первые персонажи списаны с таганрожцев.','В 1876 году — разорение и бегство отца в Москву от долговой тюрьмы. Шестнадцатилетний Антон остаётся один: репетиторство, хлеб собственным трудом, уроки независимости и смирения. Таганрог дал Чехову и умение видеть смешное в бытовом, и «рентген», различающий за смешным трагическое.'],chronicle:[{y:'1698',t:'Основан по указу Петра I как крепость и гавань.'},{y:'1860',t:'Рождение Антона Чехова в доме на Полицейской улице.'},{y:'1868–1879',t:'Гимназия, хор, лавка, первые визиты в театр.'},{y:'1876',t:'Разорение отца; Антон остаётся в городе один.'},{y:'1879',t:'Отъезд в Москву: Таганрог становится «текстом».'}],culture:'Таганрог — точка отсчёта чеховского мира: отсюда родом провинциальный город, «футляр», быт, в котором «человек засыхает по капле». Образ города С. в «Ионыче», гимназия «Человека в футляре», провинциальная Россия «Невесты» — всё это Таганрог, претворённый памятью и талантом. Без этого портового города на Азове мировая литература не получила бы самого точного диагноста быта.',modern:'Сегодня Таганрог — литературный музей-заповедник: «Домик Чехова», «Лавка», «Гимназия», памятники — от торжественных до улыбающихся. В городе проходят театральные фестивали и чеховские чтения, школьные маршруты «По следам Антоши Чехонте» составлены на годы вперёд. Таганрог доказывает: гений места может стать профессией и брендом целого города — и вечным классом для тех, кто изучает Чехова.',detail:'Таганрогский театр — один из старейших на юге России: спектакли давались в городе с первой трети XIX века. Будущий драматург готов был часами стоять в галёрке — и именно там научился видеть людей в ролях, а роли — в людях.',excerpt:'«В городе С. самой образованной и талантливой семьёй считалась семья Туркиных.»',excerptAttr:'«Ионыч», 1898 · образ города С. вырос из таганрогских впечатлений',tasks:['Найдите в «Ионыче» и «Человеке в футляре» детали провинциального быта, которые «родом» из Таганрога: заборы, сады, вечера, разговоры.','Сравните описание города С. с воспоминаниями Чехова о Таганроге в письмах: что память сохранила, а что отбросила.','Почему Чехов говорил, что «из Таганрога» он вынес и смех, и тоску? Аргументируйте 2–3 примерами из рассказов.','Составьте мини-путеводитель «Чеховский Таганрог»: 5 адресов с цитатой, иллюстрацией и одним вопросом читателю к каждому.','Аудиозадание: запишите аудиоэкскурсию «Одно утро в городе С.» (1–2 минуты) в интонации чеховского рассказчика.','Мини-тест по статье: ответьте на все вопросы без ошибок.'],quiz:[{q:'В каком году Таганрог основан по указу Петра I?',options:['1654','1698','1703','1712'],correct:1},{q:'Что выпускал юный Чехов дома, в Таганроге?',options:['Газету «Таганрогский вестник»','Рукописный журнал «Заика»','Альманах «Степь»','Сатиру «Комар»'],correct:1},{q:'Образ какого города в прозе Чехова вырос из Таганрога?',options:['Город С. в «Ионыче»','Петербург в «Попрыгунье»','Москва в «Трёх годах»','Уездный город в «Вишнёвом саде»'],correct:0}],links:[{label:'«Ионыч» — полный текст',url:'https://ru.wikisource.org/wiki/Ионыч_(Чехов)',primary:true}]},
+  moscow:{eyebrow:'Энциклопедия «Гений места» · статья 2',title:'Москва',sub:'Столица · университет · журналы · МХТ',photoKey:'sestry',imageCaption:'«Три сестры» · мечта о Москве',intro:'Москва встретила девятнадцатилетнего Чехова холодом, дешёвыми номерами и бесконечными редакциями. Здесь студент-медик научился писать быстрее, чем ставить диагнозы, — и здесь же столица, шумная и требовательная, научила его видеть за «большим» городом маленького человека с его маленьким горем.',geo:['Москва 1880-х — город-миллионник, университет, сорок сороков церквей и кипящая издательская жизнь: десятки юмористических журналов и газет, редакции, где рукописи принимают «на аршин», Малый и Корша театры, балы, трактиры, антресоли и меблирашки.','В 1898 году здесь открывается Художественный общедоступный театр — театр нового типа, где играют не «роли», а жизнь. Москва конца века — город на пороге новой эпохи: и Чехов становится одним из тех, кто открывает эту дверь.'],chekhov:['В 1879 году Чехов поступает на медицинский факультет Московского университета и сразу становится кормильцем семьи: фельетоны, юморески, «мелочишки» — по несколько штук в неделю. Псевдонимы множатся: Антоша Чехонте, Человек без селезёнки, Брат моего брата.','Москва даёт ему материал десятков рассказов: меблирашки, больницы, суды, свадьбы и похороны. В красном доме на Садово-Кудринской (1886–1890) врач Чехов принимает больных, а писатель Чехов пишет «Степь» и «Скучную историю».','17 декабря 1898 года Москва возвращает к жизни «Чайку»: премьера МХТ превращает провал в триумф. С этих пор Москва и Чехов неразделимы: здесь ставят его пьесы, здесь его именем называют театр, здесь его «В Москву!» становится формулой русской тоски по лучшей жизни.'],chronicle:[{y:'1879',t:'Поступление на медицинский факультет Московского университета.'},{y:'1886',t:'Сборник «Пёстрые рассказы»; письмо Григоровича; дом на Садово-Кудринской.'},{y:'1890',t:'Отъезд на Сахалин из Москвы; возвращение в 1891-м.'},{y:'1898',t:'Премьера «Чайки» в МХТ — триумф.'},{y:'1901',t:'Премьера «Трёх сестер» в МХТ; венчание с О. Л. Книппер.'},{y:'1904',t:'Прощание с Чеховым в Москве; Новодевичье кладбище.'}],culture:'Москва сделала Чехова профессионалом и подарила ему театр, создавший на его пьесах новый сценический язык. Система Станиславского, «подводное течение», пауза — всё это родилось в диалоге Москвы и Чехова. Столица же сохранила и его память: от чайки на занавесе до ежегодных премьер, без которых русский театр себя не мыслит.',modern:'Дом-музей на Садово-Кудринской, МХТ имени Чехова, университетские курсы чеховедения, кино- и театральные фестивали — Москва остаётся главной сценой и главным архивом чеховского мира. А крик трёх сестёр «В Москву!» до сих пор звучит в столице как приглашение к разговору о смысле.',detail:'Красный дом на Садово-Кудринской, где семья Чеховых жила в 1886–1890 годах, строился как особняк врача: первый этаж — приёмная с отдельным входом. Совпадение символично: медицина и литература жили под одной крышей — как «законная жена» и «любовница» в знаменитой чеховской шутке.',excerpt:'«В Москву! В Москву! В Москву!»',excerptAttr:'«Три сестры», 1901',tasks:['Проследите, как меняется образ Москвы от ранних юмористических сценок к «Трём сёстрам»: составьте таблицу «деталь — смысл».','Почему Москва остаётся для сестёр Прозоровых недостижимой? Аргументируйте цитатами и ремарками.','Сравните Москву «Дамы с собачкой» (мир «домашний», сонный) и Москву «Трёх сестёр» (мир-мечта).','Виртуальная экскурсия «Чеховская Москва»: 6 остановок с фото, цитатой и одним вопросом аудитории к каждой.','Посмотрите фрагмент спектакля МХТ (видео в статье): отметьте 2–3 паузы, которые «говорят» громче слов.','Мини-тест по статье: ответьте на все вопросы без ошибок.'],quiz:[{q:'На какой факультет Московского университета поступил Чехов в 1879 году?',options:['Юридический','Медицинский','Физико-математический','Историко-филологический'],correct:1},{q:'Какой театр 17 декабря 1898 года подарил «Чайке» вторую жизнь?',options:['Малый театр','Большой театр','МХТ','Театр Корша'],correct:2},{q:'В какой пьесе звучит крик «В Москву! В Москву! В Москву!»?',options:['«Чайка»','«Дядя Ваня»','«Три сестры»','«Вишнёвый сад»'],correct:2}],video:'67fb1bec762546661f1343f8b6e6b750',links:[{label:'Смотреть «Три сестры» на Rutube',url:'https://rutube.ru/video/67fb1bec762546661f1343f8b6e6b750/',primary:false}]},
+  melihovo:{eyebrow:'Энциклопедия «Гений места» · статья 3',title:'Мелихово',sub:'Усадьба под Серпуховом · 1892–1899',photoKey:'chaika',imageCaption:'«Чайка» · написана в Мелихове',intro:'Мелихово — самый «домашний» гений места у Чехова: флигель с письменным столом у окна, сад, посаженный своими руками, школа, где тебя знает каждый ребёнок, и приёмная, где с рассвета очередь из крестьян. Здесь писатель стал хозяином — в самом высоком смысле слова.',geo:['Мелихово — скромная дворянская усадьба в Серпуховском уезде Московской губернии: барский дом, флигели, сад, пруды, поля и соседние деревни — Мелихово, Бабкино, Талеж. Типичный среднерусский пейзаж: берёзы, луга, тихие речки, снежные зимы.','В 1890-е это бедная пореформенная деревня: школы в наёмных избах, земская больница на весь уезд, холера по ярмаркам. Красота средней полосы и бытовая нужда встречаются здесь каждый день — и эта встреча становится главным сюжетом мелиховской прозы.'],chekhov:['Чехов покупает Мелихово в 1892 году и живёт здесь семь лет: написаны «Палата № 6», «Дом с мезонином», «Моя жизнь», «Человек в футляре», «Крыжовник», «О любви», «Чайка», «Дядя Ваня». Флигель, где создавалась «Чайка», до сих пор стоит на краю сада.','Как земский врач он принимает больных бесплатно, борется с холерой, добывает лекарства и дрова для школ; строит три школы, пожарный сарай, библиотеку. Усадьба становится открытым домом: писатели, артисты, студенты, крестьяне — всех принимают, кормят и выслушивают.','Мелихово научило Чехова видеть Россию не из окна вагона, а изнутри: со школьного крыльца, из избы больного, из соседней усадьбы. Отсюда растут его «усадебные» тексты — и интонация тихой, без проповеди, правды.'],chronicle:[{y:'1892',t:'Покупка усадьбы; переезд семьи в Мелихово.'},{y:'1892–1893',t:'Холерная эпидемия: работа земским врачом.'},{y:'1895',t:'Работа над «Чайкой» во флигеле.'},{y:'1896',t:'Премьера «Чайки»: провал в Петербурге, но пьеса рождена здесь.'},{y:'1897',t:'Участие во всеобщей переписи; обострение болезни.'},{y:'1899',t:'Продажа Мелихова; отъезд в Ялту.'}],culture:'Мелихово — место рождения чеховского «театра настроения»: «Чайка» и «Дядя Ваня» научили мировую драматургию говорить паузами, полутонами, «подводным течением». Усадьба стала и символом служения: врач, учитель, строитель школ — идеал интеллигента-хозяина и интеллигента-служителя одновременно.',modern:'Музей-заповедник «Мелихово», фестиваль «Мелиховская весна», театральные лаборатории во флигеле, волонтёрские смены, где школьники сажают тот самый сад, — Мелихово живёт не экспонатом, а мастерской. Здесь учатся читать Чехова не «про прошлое», а «про себя».',detail:'Полноправными хозяевами Мелихова были таксы Бром Исаич и Хина Марковна: Чехов называл их «старичками», описывал их характеры в письмах не менее тщательно, чем характеры гостей усадьбы.',excerpt:'«Люди, львы, орлы и куропатки, рогатые олени, гуси, пауки, молчаливые рыбы, обитавшие в воде, морские звезды и те, которых нельзя было видеть глазом, — словом, все жизни, все жизни, все жизни погасли в печальном круге…»',excerptAttr:'«Чайка», 1896 · пьеса задумана и написана в Мелихове',tasks:['Сравните мелиховские пейзажи в письмах Чехова («как цветёт сад») с пейзажами «Чайки» и «Дяди Вани»: что перешло из жизни в пьесу.','Что такое «подводное течение» в сцене домашнего спектакля в «Чайке»? Опишите через детали и паузы.','Составьте «расписание дня» земского врача Чехова в Мелихове по письмам: 5–7 пунктов с временем и делами.','Проект: аудиоэкскурсия «Один день в Мелихове» (3–4 минуты): рассказчик, два «голоса» из писем, звук сада.','Дискуссия: «Можно ли строить школы и не писать «Палату № 6»?» — чеховская формула ответственности.','Мини-тест по статье: ответьте на все вопросы без ошибок.'],quiz:[{q:'Сколько школ построил Чехов в Мелихове и окрестностях?',options:['Одну','Две','Три','Пять'],correct:2},{q:'Какая пьеса была написана в мелиховском флигеле?',options:['«Вишнёвый сад»','«Чайка»','«Три сестры»','«Иванов»'],correct:1},{q:'Как звали чеховских такс в Мелихове?',options:['Каштанка и Белка','Бром Исаич и Хина Марковна','Муха и Жук','Граф и Дама'],correct:1}],video:'f8d3708f34ab1f7b49490c782fcbc67d',links:[{label:'Смотреть «Чайку» на Rutube',url:'https://rutube.ru/video/f8d3708f34ab1f7b49490c782fcbc67d/',primary:false}]},
+  yalta:{eyebrow:'Энциклопедия «Гений места» · статья 4',title:'Ялта',sub:'Южный берег Крыма · «Белая дача» · 1898–1904',photoKey:'dama',imageCaption:'Набережная Ялты · «Дама с собачкой»',intro:'Ялта вошла в жизнь Чехова как противоречие: праздник у моря — и ссылка по состоянию здоровья. Но именно здесь, между розарием и морем, написана самая нежная и самая беспощадная повесть о любви в русской литературе.',geo:['Ялта — курорт на Южном берегу Крыма, «русская Ницца»: набережная, пансионы, виноградники, кипарисы, праздная публика. Пароходы, оркестры, теннис — и рядом чахоточные, считающие свои зимы: Ялта конца века — город праздника и болезни одновременно.','Море здесь «гулко и равнодушно», горы близки, вечера длинны. Этот пейзаж — красивый и слегка безразличный к человеку — стал для Чехова идеальной декорацией рассказа о том, как человек просыпается.'],chekhov:['С 1898 года по настоянию врачей Чехов селится в Ялте: строит «Белую дачу», сажает сад — розы, кипарисы, миндаль — и превращает дом в литературную столицу: гостят Толстой, Горький, Бунин, Куприн, Станиславский и артисты МХТ.','В Ялте написаны «Дама с собачкой», «В овраге», «Архиерей»; отсюда Чехов следит за репетициями «Трёх сестер» и «Вишнёвого сада»; здесь встречает Ольгу Книппер, и начинается их переписка — одна из самых красивых в русской литературе.','Ялтинская набережная стала местом встречи Гурова и Анны Сергеевны: город вошёл в рассказ полноправным героем — со своей жарой, толпой, морем и «томлением счастья». С этих пор Ялта и «Дама с собачкой» неразделимы, как чайка и МХТ.'],chronicle:[{y:'1888–1889',t:'Первые приезды в Крым и Ялту по состоянию здоровья.'},{y:'1898',t:'Переезд в Ялту; начало строительства «Белой дачи».'},{y:'1899',t:'«Дама с собачкой»: Ялта становится героиней рассказа.'},{y:'1900',t:'Гости «Белой дачи»: Толстой, Горький, артисты МХТ.'},{y:'1901',t:'Венчание с О. Л. Книппер; ялтинские годы переписки.'},{y:'1904',t:'Отъезд из Ялты в Баденвейлер.'}],culture:'Благодаря «Даме с собачкой» Ялта вошла в мировую литературу как место «великого пробуждения»: рассказ называют поворотной точкой прозы XX века — от лекций Набокова до современных экранизаций. Ялта подарила русской культуре и образ «Белой дачи» — дома-сада, дома-свободы, дома-прощания.',modern:'Дом-музей «Белая дача», памятник «Даме с собачкой» на набережной, чеховские чтения, театральные фестивали и школьные экспедиции «По следам рассказа» — Ялта до сих пор читается через Чехова. А вопрос «как жить дальше», оставленный открытым у ялтинской набережной, каждое поколение решает заново.',detail:'Собачка Анны Сергеевны в рассказе — шпиц. Ялтинцы до сих пор показывают туристам «ту самую» набережную, где гуляла дама с белой собачкой, и спорят, какая из ялтинских собак «сыграла» роль в 1899 году.',excerpt:'«Говорили, что на набережной появилось новое лицо: дама с собачкой.»',excerptAttr:'«Дама с собачкой», 1899',tasks:['Как ялтинский пейзаж (жара, море, толпа) «настраивает» героев на перемену? Приведите 3–4 детали с комментарием.','Ялта и Москва в рассказе: два мира, два пейзажа, две правды. Составьте сравнительную таблицу.','Почему Чехов оставил финал открытым? Что разрушил бы «ясный» ответ?','Творческая работа: «открытка из Ялты» от имени Гурова или Анны Сергеевны: 80–100 слов, одна деталь, подтекст.','Послушайте радиоспектакль «Дама с собачкой» (ссылка в статье): отметьте, как актёры передают «подводное течение».','Мини-тест по статье: ответьте на все вопросы без ошибок.'],quiz:[{q:'Как назывался дом Чехова в Ялте?',options:['«Белый дом»','«Зелёный дом»','«Белая дача»','«Розовый дом»'],correct:2},{q:'Какой рассказ прославил Ялту на весь мир?',options:['«Невеста»','«Дама с собачкой»','«Архиерей»','«В овраге»'],correct:1},{q:'С кем Чехов венчался в 1901 году?',options:['С Л. С. Мизиновой','С О. Л. Книппер','С А. А. Хотинцевой','С Е. Я. Морозовой'],correct:1}],links:[{label:'Слушать радиоспектакль «Дама с собачкой»',url:'https://rutube.ru/video/587374ce1c9c4bb74352314b721bdbea/',primary:true}]},
+  sakhalin:{eyebrow:'Энциклопедия «Гений места» · статья 5',title:'Сахалин',sub:'Остров каторги и ссылки · путешествие 1890 года',photoKey:'palata',imageCaption:'Тема несвободы в чеховском мире',intro:'Есть места, куда едут отдыхать, — а есть места, куда едут, чтобы не дать себе покоя. Сахалин — главный «не-отдых» Чехова: писатель на пике славы добровольно отправился на остров каторги, чтобы увидеть то, что Россия предпочитала не замечать.',geo:['Сахалин — остров у дальневосточных окраин Российской империи; в XIX веке — место каторги и ссылки. Тайга, туманы, угольные копи, поселения, вытянутые вдоль берега; около десяти тысяч каторжан, поселенцев и их детей.','Климат суров и обманчив, дороги — медвежьи тропы, администрация бесправна и жестока. Это одна из самых страшных точек на карте империи — и одновременно одна из самых «документированных» благодаря одному путешествию.'],chekhov:['Апрель 1890 года: Чехов выезжает из Москвы — через Сибирь, на лошадях и пароходах. Больше двух месяцев пути и три месяца на острове: он проводит перепись всего населения, заполняет около десяти тысяч карточек, разговаривает с убийцами, детьми, женщинами, врачами и надзирателями.','Он спускается в копи, присутствует при наказаниях, записывает детские истории, считает селения и могилы. Всё это ложится в книгу «Остров Сахалин» (1893–1894) — сплав путевых заметок, статистики и предельно сдержанной проповеди.','После книги общество уже не могло делать вид, что каторги не существует: начинаются публикации, проверки, реформы. Путешествие Чехова становится актом гражданской смелости — и школой сострадания для всей последующей русской литературы.'],chronicle:[{y:'1890, апрель',t:'Отъезд из Москвы; маршрут через Сибирь.'},{y:'1890, июль–октябрь',t:'Жизнь на Сахалине: перепись, копи, поселения.'},{y:'1890, декабрь',t:'Возвращение морем: Гонконг, Сингапур, Одесса.'},{y:'1893–1894',t:'Публикация книги «Остров Сахалин».'},{y:'1895 и далее',t:'Общественный резонанс: проверки и реформы каторги.'}],culture:'Сахалин сделал Чехова совестью империи: впервые литература говорила о каторге языком точного документа и одновременно — глубокого сострадания. Книга встала в один ряд с «Записками из Мёртвого дома»: с этих пор «сахалинская тема» — часть русской гуманистической традиции.',modern:'Музей книги «Остров Сахалин» в Александровске-Сахалинском, памятники Чехову, литературные маршруты «Чехов на Сахалине», школьные экспедиции и чтения — остров помнит своего самого внимательного гостя. А слово «Сахалин» в русской культуре до сих пор звучит как вопрос: что мы готовы увидеть, чтобы помочь?',detail:'Переписные карточки Чехова — первое массовое социологическое обследование в России: около десяти тысяч человеческих судеб, записанных от руки. Часть карточек уцелела — и исследователи до сих пор читают имена, которые официальная статистика не сохранила.',excerpt:'«Сахалин никому не нужен и не интересен, кроме тех, кто на нём побывал.»',excerptAttr:'Из письма А. С. Суворину, 1890',tasks:['Почему успешный писатель поехал на каторгу добровольно? Постройте ответ из 3–4 цитат писем 1890 года.','Что общего у книги «Остров Сахалин» и повести «Палата № 6»? (Тема несвободы, «диагноз» обществу.)','Мини-исследование: глава о сахалинских детях — что она добавляет к пониманию чеховского гуманизма?','Составьте «маршрутную карту» путешествия Чехова: 8–10 точек с датами и одним впечатлением к каждой.','Посмотрите документальный фильм (видео в статье): выпишите 5–7 фактов, которые фильм добавил к книге.','Мини-тест по статье: ответьте на все вопросы без ошибок.'],quiz:[{q:'В каком году Чехов отправился на Сахалин?',options:['1888','1890','1892','1894'],correct:1},{q:'Что провёл Чехов на Сахалине?',options:['Археологические раскопки','Перепись населения','Зоологическую экспедицию','Перепись школьных библиотек'],correct:1},{q:'Какая книга родилась из путешествия?',options:['«Степь»','«Остров Сахалин»','«В овраге»','«Архиерей»'],correct:1}],video:'fab12c8b009ac924c916ef1b576cbb3e',links:[{label:'Смотреть фильм о путешествии на Rutube',url:'https://rutube.ru/video/fab12c8b009ac924c916ef1b576cbb3e/',primary:false}]},
+  badenweiler:{eyebrow:'Энциклопедия «Гений места» · статья 6',title:'Баденвейлер',sub:'Курорт в Шварцвальде, Германия · июнь–июль 1904',photoKey:'portrait',imageCaption:'А. П. Чехов · последние фотографии',intro:'Последний гений места — маленький и тихий: курортный городок в Шварцвальде, где шумят минеральные источники и пахнет хвоей по вечерам. Здесь, далеко от России, закончился земной путь Чехова — и начался его путь в мировой памяти.',geo:['Баденвейлер — небольшой курорт в горах Шварцвальда (земля Баден, Германия): минеральные воды, мягкий климат, пансионы и отели среди сосен и каштанов. На рубеже веков — одно из любимых мест европейской публики и тех, кто надеялся обмануть чахотку.','Горы, тишина, размеренный немецкий быт — и русские гости, привозящие с собой новости, книги и тоску по дому.'],chekhov:['В июне 1904 года Чехов, болезнь которого не оставляет почти надежд, приезжает в Баденвейлер с Ольгой Леонардовной Книппер: прогулки, письма, планы — он всё ещё думает о новых рассказах и о гастролях МХТ.','В ночь на 2 (15) июля 1904 года он просыпается, просит шампанского, поднимает бокал, улыбается и говорит по-немецки: «Ich sterbe». Потом ложится и закрывает глаза навсегда.','Из Баденвейлера гроб с телом писателя везут поездом в Москву — и этот последний маршрут становится первой дорогой всенародной памяти: на станциях Чехова встречают толпы с цветами.'],chronicle:[{y:'1904, июнь',t:'Приезд в Баденвейлер с О. Л. Книппер.'},{y:'1904, 2 (15) июля',t:'Смерть писателя; последние слова — «Ich sterbe».'},{y:'1904, июль',t:'Прощание в Москве; Новодевичье кладбище.'},{y:'1908 и далее',t:'Памятные знаки в Баденвейлере; жизнь курортной памяти.'},{y:'Наши дни',t:'Чеховские дни и литературные маршруты в Баденвейлере.'}],culture:'Баденвейлер завершил биографию и открыл память: сцена тихого ухода — бокал шампанского, улыбка, короткая фраза на чужом языке — вошла в мемуары и стала частью мифа о Чехове: человеке, который и умирал с достоинством и юмором. Курорт в Шварцвальде стал частью европейской карты русской литературы.',modern:'Мемориальная комната и памятные знаки в Баденвейлере, цветы от театралов, русско-немецкие Чеховские дни — маленький город хранит имя писателя как часть общей культурной памяти. А урок Баденвейлера для читателя прост: до последнего мгновения человек остаётся собой.',detail:'Последний бокал шампанского: Чехов поднял его, улыбнулся врачу и сказал по-немецки: «Ich sterbe» («Я умираю»). Потом лёг и закрыл глаза навсегда — так описала эту сцену в воспоминаниях О. Л. Книппер.',excerpt:'«Ich sterbe. (Я умираю.)»',excerptAttr:'Последние слова · 2 (15) июля 1904 · документальный текст',tasks:['Прочитайте воспоминания О. Л. Книппер о последних днях: в чём проявляется «чеховская» интонация прощания?','Почему важно, что биография Чехова не заканчивается смертью? Обратитесь к главе «Память» нашего музея.','Эссе «Последний бокал шампанского: деталь и символ» (200–250 слов).','Составьте «маршрут памяти» Чехова: Таганрог — Москва — Мелихово — Ялта — Сахалин — Баденвейлер; к каждой точке — одна цитата.','Дискуссия: «Что даёт место человеку в момент прощания?» — Баденвейлер и открытый финал «Дамы с собачкой».','Мини-тест по статье: ответьте на все вопросы без ошибок.'],quiz:[{q:'В какой стране находится Баденвейлер?',options:['Во Франции','В Германии','В Швейцарии','В Австрии'],correct:1},{q:'Какие слова были последними у Чехова?',options:['«Прощайте»','«Ich sterbe»','«Au revoir»','«Я устал»'],correct:1},{q:'В каком году Чехов умер в Баденвейлере?',options:['1902','1903','1904','1905'],correct:2}],links:[{label:'Статья о Чехове (Википедия)',url:'https://ru.wikipedia.org/wiki/Чехов,_Антон_Павлович',primary:true}]}
+};
+
+var christianData = {
+  student: {
+    eyebrow: 'Христианские образы · Рассказ',
+    title: '«Студент»: отречение Петра и сила надежды',
+    sub: 'А. П. Чехов · 1894 год',
+    history: '<strong>1. Евангельский сюжет об отречении апостола Петра.</strong><br>Центральный христианский образ рассказа. Студент Иван Великопольский рассказывает вдовам историю о том, как Пётр трижды отрёкся от Христа и «горько заплакал». Чехов намеренно выбирает не подвиг Христа, а человеческую слабость и раскаяние — это делает Евангелие живым, а не далёким.<br><br><strong>2. Страстная пятница (Великий Четверг).</strong><br>Время действия — канун распятия, ночь воспоминания Тайной Вечери и молитвы Христа в Гефсиманском саду. Хронотоп рассказа напрямую соотнесён с евангельскими событиями.',
+    bibleText: '«И тотчас, когда еще говорил он, запел петух. И вспомнил Петр слово, сказанное ему Иисусом: прежде, нежели пропоет петух дважды, отречешься от Меня трижды. И, выйдя вон, горько заплакал» (Евангелие от Марка, 14:72).',
+    bibleExplain: 'Апостол Пётр был самым преданным учеником Христа. Он клялся, что никогда не бросит Учителя. Но когда Христа арестовали, Петр испугался смерти. Трижды разные люди спросили его: «Разве ты не с ним был?», и трижды Петр ответил: «Я не знаю этого человека». И тут запел петух. Петр вспомнил слова Христа о том, что он отречётся три раза. Он вышел на улицу и горько, навзрыд заплакал. Это история о том, как даже самый сильный человек может совершить предательство из-за страха, но потом искренне раскаяться.',
+    excerpt: '«И радость вдруг заволновалась в его душе, и он даже остановился на минуту, чтобы перевести дух. Прошлое, думал он, связано с настоящим непрерывною цепью событий, вытекавших одно из другого. И ему казалось, что он только что видел оба конца этой цепи: дотронулся до одного конца, как дрогнул другой».',
+    analysis: '<strong>3. Костёр.</strong><br>Двойной христианский символ. Физически — тепло среди холода. Духовно — свет веры, негасимый огонь истины, который горел в Гефсиманском саду и горит сегодня. У костра происходит таинство духовного общения.<br><br><strong>4. Студент Иван Великопольский.</strong><br>Образ носителя евангельской истины. Он не проповедник, но именно через него слово Евангелия доходит до простых людей. Его имя («Великопольский») символично — он связан с великой духовной традицией.<br><br><strong>5. Слезы Василисы и Лукерьи.</strong><br>Зеркальный отклик на «горькие рыдания» апостола Петра. Слёзы — христианский символ очищения, раскаяния и живого отклика души на евангельскую истину.<br><br><strong>6. «Связь времён».</strong><br>Ключевая христианская идея: «около костра стоял Пётр и то же грелся, как вот я теперь». Евангелие не «было когда-то» — оно происходит сейчас, в каждую эпоху, с каждым человеком.<br><br><strong>7. «Правда и красота».</strong><br>Финальный образ — вечные категории Евангелия, которые «направляли человеческую жизнь» две тысячи лет назад и продолжают направлять сегодня.',
+    gospelQuote: '«...правда и красота, направлявшие человеческую жизнь там, в саду и во дворе первосвященника, продолжались непрерывно до сего дня и, по-видимому, всегда составляли главное в человеческой жизни...»',
+    imageKey: 'student_new',
+    imageCaption: 'Иллюстрация к рассказу «Студент»',
+    tasks: [
+      'Почему рассказ называется «Студент»? Ведь в нём рассказывается в основном об апостоле Петре и его предательстве. Как связаны эти две личности?',
+      'Почему простые крестьянки заплакали, услышав историю о предательстве Петра? Что их так тронуло в этой древней истории?',
+      'Сравните погоду в начале и в конце рассказа. Сначала дул холодный ветер и было темно, а в конце — «радость заволновалась». Как природа помогает понять чувства героя?',
+      'Творческое задание: Напишите мини-сочинение (50-70 слов) на тему «Почему важно уметь прощать себя и других?»',
+      'Как вы понимаете слова студента: «Прошлое связано с настоящим непрерывной цепью»? Приведите пример из современной жизни (фильмы, новости, личный опыт).'
+    ]
+  },
+  arhierey: {
+    eyebrow: 'Христианские образы · Рассказ',
+    title: '«Архиерей»: одиночество и свет веры',
+    sub: 'А. П. Чехов · 1902 год',
+    history: '<strong>1. Архиерей Пётр как преемник апостолов.</strong><br>Носитель высшей духовной власти, но Чехов показывает его не как «владыку» в ризах, а как живого, больного, уставшего человека. Образ раскрывает христианскую истину: сан не отменяет человеческой природы.<br><br><strong>2. Пасхальная служба.</strong><br>Образ Воскресения Христова, победы жизни над смертью. Внешнее торжество «Христос Воскресе!» контрастирует с внутренней тоской и предчувствием смерти архиерея — это христианский мотив несения креста в одиночестве.',
+    bibleText: '«Иисус сказал ей: Я есмь воскресение и жизнь; верующий в Меня, если и умрет, оживет» (Евангелие от Иоанна, 11:25).',
+    bibleExplain: 'Эти слова Христос говорит перед тем, как воскресить своего друга Лазаря, который уже 4 дня лежал в могиле. Этот день называется «Лазарева суббота». Это главный символ победы жизни над смертью. Смерть — это не конец, а переход в новую жизнь.',
+    excerpt: '«...И ему казалось, что он опять молод, и здоров, и бодр, и что он может идти, куда хочет...»',
+    analysis: '<strong>3. Мать архиерея.</strong><br>Образ естественной, жертвенной любви — отблеск любви Божией. Она видит в нём не святого, а своего сына. Материнская любовь в христианской традиции — одна из высших добродетелей.<br><br><strong>4. Христианское смирение.</strong><br>Главный образ внутреннего состояния архиерея. Несмотря на болезнь, одиночество и тоску, он не ропщет, принимает свою судьбу с кротостью — высшая христианская добродетель («Да будет воля Твоя»).<br><br><strong>5. Смерть как переход к Богу.</strong><br>Смерть показана не как трагедия, а как тихий, естественный переход, освобождение от земных тягот. Это чисто христианское понимание смерти — не конец, а возвращение к Богу.<br><br><strong>6. Мотив «простоты» против «пышности».</strong><br>Архиерей тоскует по простой жизни, по матери, по детству. Перекликается с евангельским словом: «если не обратитесь и не будете как дети, не войдёте в Царство Небесное» (Мф. 18:3). Истинная святость — в простоте сердца.',
+    gospelQuote: '«...Он чувствовал, что на душе у него было светло, и всё казалось ему, что это оттого, что он скоро умрёт...»',
+    imageKey: 'arhierey_new',
+    imageCaption: 'Иллюстрация к рассказу «Архиерей»',
+    tasks: [
+      'Почему архиерей Пётр, будучи окружённым толпой людей и любящей матерью, чувствует себя абсолютно одиноким?',
+      'Почему его мать, приехав к нему, не узнаёт в нём своего сына и разговаривает с ним как с высоким начальником? Какая в этом трагедия?',
+      'Как меняется отношение епископа к жизни, когда он понимает, что скоро умрёт? Чего он ждёт?',
+      'Найдите в тексте описание природы и света. Почему Чехов использует так много светлых образов в конце рассказа?',
+      'Творческое задание: Нарисуйте словесный портрет «идеального» священника по мнению архиерея Петра (каким он должен быть?).'
+    ]
+  },
+  vovrage: {
+    eyebrow: 'Христианские образы · Повесть',
+    title: '«В овраге»: всепрощение как высшая сила',
+    sub: 'А. П. Чехов · 1900 год',
+    history: '<strong>1. Липа как образ христианской праведницы.</strong><br>Центральный христианский образ. Чехов наделяет её чертами юродивой и святой мученицы: кротка, нежна, как дитя; не отвечает злом на зло; молится; подаёт нищим; заботится о калеке-мальчике. Воплощение евангельских заповедей о непротивлении злу насилием и любви к врагам.<br><br><strong>2. Младенец Никифор — образ невинного страстотерпца.</strong><br>Ребёнок, ошпаренный кипятком Аксиньей, — апофеоз зла в «овраге». Его страдание ставит вечный христианский вопрос: почему страдают невинные? Ответ — через духовную стойкость Липы.',
+    bibleText: '«...но Я говорю вам: любите врагов ваших, благословляйте проклинающих вас, благотворите ненавидящим вас...» (Евангелие от Матфея, 5:44).',
+    bibleExplain: 'Самый сложный закон в христианстве. Простить друга легко. А простить врага, который сделал тебе больно, — это выше человеческих сил. Но именно это делает человека духовно сильнее любого зла. Если ты отвечаешь злом на зло, ты становишься таким же, как злодей. А если прощаешь — ты побеждаешь.',
+    excerpt: '«...Липа стояла у крыльца и плакала, и в это время восходило солнце...»',
+    analysis: '<strong>3. Аксинья как воплощение греха.</strong><br>Образ духовной тьмы, «оврага» — греховного мира, где правят деньги, ложь, жестокость. Противопоставлена Липе как антихристианская сила.<br><br><strong>4. Старик-возчик у костра.</strong><br>Образ народной христианской веры. Не даёт рациональных ответов о страдании, но говорит о Промысле Божием: «Всё будет: и хорошее, и дурное...». Бог присутствует в мире через простых, добрых людей.<br><br><strong>5. Церковь как убежище.</strong><br>Липа находит утешение в храме. Церковь в рассказе — место, где грешный мир «оврага» не властен над душой.<br><br><strong>6. Финальная песня Липы.</strong><br>Образ духовной победы. Потеряв всё, Липа идёт по дороге и поёт. Её душа не сломлена. Аксинья, богатая и властная, духовно мертва, а нищая Липа — жива, потому что с ней Бог.<br><br><strong>7. «Блаженны кроткие, ибо они наследуют землю» (Мф. 5:5).</strong><br>Скрытый, но ключевой евангельский образ. Липа — и есть эта кроткая, наследующая не землю, а Царство Небесное.',
+    gospelQuote: '«...Ты меня обидела, — сказала Липа, — но Бог тебя простит. Я тебя прощаю...»',
+    imageKey: 'ovrag_new',
+    imageCaption: 'Иллюстрация к повести «В овраге»',
+    tasks: [
+      'Почему повесть называется «В овраге»? Это только реальный географический овраг в деревне или символ «падения» людей в бездну греха?',
+      'Сравните Липу и Аксинью. Как в них показаны два разных пути: путь христианской любви и путь злобы и денег?',
+      'В чём главная духовная сила Липы? Почему она не мстит своей обидчице, хотя могла бы пойти в полицию?',
+      'Почему Чехов заканчивает произведение образом солнца? О чём это говорит читателю?',
+      'Творческое задание: Напишите эссе на тему «Можно ли простить того, кто убил твоего близкого человека?». Аргументируйте свою точку зрения (не менее 100 слов).'
+    ]
+  }
+};
+
+var tasksData={
+  t01:{eyebrow:'Задание 01 · Тест',title:'Блиц-тест «Знаток Чехова»',sub:'10 вопросов · мгновенная проверка',intro:'Выберите один вариант ответа.',quiz:[
+    {q:'В каком городе родился А. П. Чехов?',options:['Москва','Таганрог','Петербург','Ялта'],correct:1},
+    {q:'Какой псевдоним использовал Чехов в молодости?',options:['Антоша Чехонте','Брат моего брата','Человек без селезёнки','Все перечисленные'],correct:3},
+    {q:'Как называется имение Чехова под Серпуховом?',options:['Ясная Поляна','Мелихово','Спасское-Лутовиново','Абрамцево'],correct:1},
+    {q:'Какая пьеса провалилась в Александринском театре в 1896?',options:['Чайка','Дядя Ваня','Три сестры','Вишнёвый сад'],correct:0},
+    {q:'Куда Чехов отправился в 1890 году?',options:['На Кавказ','В Европу','На Сахалин','В Крым'],correct:2},
+    {q:'Кто ходит в галошах и с зонтом «в любую погоду»?',options:['Очумелов','Беликов','Рагин','Гуров'],correct:1},
+    {q:'Как называется последняя пьеса Чехова?',options:['Чайка','Три сестры','Дядя Ваня','Вишнёвый сад'],correct:3},
+    {q:'Сколько лет прожил А. П. Чехов?',options:['40','44','52','60'],correct:1},
+    {q:'Герой какого рассказа — Очумелов?',options:['Хамелеон','Человек в футляре','Крыжовник','Палата № 6'],correct:0},
+    {q:'С какой болезнью Чехов боролся большую часть жизни?',options:['Диабет','Туберкулёз','Астма','Ревматизм'],correct:1}
+  ]},
+  t02:{eyebrow:'Задание 02 · Аналитическое',title:'Анализ пейзажа в «Даме с собачкой»',sub:'Ялта vs Москва',intro:'Проанализируйте, как смена пейзажа отражает состояние героя.',questions:[
+    {q:'Найдите описание моря в Ялте. Какие цвета, звуки, запахи использует Чехов?',hint:'«Серое» море, запах, крик пароходов.'},
+    {q:'Как описан зимний пейзаж в Москве?',hint:'«Серый, снежный, ни одного человека» — символ пошлости.'},
+    {q:'Как меняется пейзаж до и после встречи с Анной Сергеевной?',hint:'Ялта «до» — декорация; «после» — живое пространство.'},
+    {q:'Почему финал не даёт ответа, «как им жить»?',hint:'Открытый финал.'},
+    {q:'Сравните чеховский пейзаж с тургеневским.',hint:'Тургенев — гармония; Чехов — контраст и деталь.'}
+  ],quote:'«В Ялте тогда были холодные ветры, и море шумело…» — А. П. Чехов'},
+  t03:{eyebrow:'Задание 03 · Аналитическое',title:'«Человек в футляре» и «Крыжовник»',sub:'Тема «футлярности»',intro:'Оба рассказа входят в «маленькую трилогию».',table:[
+    {param:'Герой',a:'Беликов, учитель греческого',b:'Николай Иваныч, чиновник'},
+    {param:'Футляр',a:'Калоши, зонт, чехол, очки',b:'Усадьба с крыжовником'},
+    {param:'Что страшно',a:'Всё новое',b:'Мечта стала смыслом жизни'},
+    {param:'Итог',a:'Смерть от потрясения',b:'Умирает, не насладившись'},
+    {param:'Вывод',a:'Страх — путь к одиночеству',b:'Мечта без смысла — тоже футляр'}
+  ],questions:[
+    {q:'Какой общий «футляр» Чехов показывает?',hint:'Любая ограниченность становится футляром.'},
+    {q:'Почему рассказчик не делает выводов?',hint:'Чехов не навязывает мораль.'}
+  ]},
+  t04:{eyebrow:'Задание 04 · Творческое',title:'Миниатюра «В духе Чехова»',sub:'Рассказ 200–300 слов',intro:'Напишите короткий рассказ, следуя принципам чеховской прозы.',steps:[
+    {t:'Обычная ситуация',d:'Бытовая сцена — обед, разговор, ожидание.'},
+    {t:'Один-два героя',d:'У каждого — своя «деталь».'},
+    {t:'Подтекст',d:'Что говорят ≠ что чувствуют.'},
+    {t:'Точная деталь',d:'Одна деталь важнее описаний.'},
+    {t:'Открытый финал',d:'Не ставьте точку.'}
+  ],criteria:['200–300 слов','Одна бытовая ситуация','Есть деталь','Нет морали','Открытый финал'],example:'«Иван Петрович вышел на крыльцо и долго смотрел, как жена укладывает в чемодан его рубашки. Пахло сиренью и пылью. — Ты бы надел ту, серую, — сказала она, не поворачивая головы. — Да. Серую. Они помолчали.»'},
+  t05:{eyebrow:'Задание 05 · Творческое',title:'Инсценировка отрывка',sub:'Группа 3–4 чел. · видео 2–3 минуты',intro:'Выберите эпизод из «Дяди Вани» или «Трёх сестёр».',steps:[
+    {t:'Выбор отрывка',d:'Финал «Дяди Вани», прощание с Ириной.'},
+    {t:'Роли',d:'3–4 человека.'},
+    {t:'Читка',d:'Найдите, где герои молчат.'},
+    {t:'Репетиция',d:'Жест, пауза, взгляд.'},
+    {t:'Съёмка',d:'Смартфон, один кадр.'},
+    {t:'Загрузка',d:'Google Drive → ссылка.'}
+  ],criteria:['2–3 минуты','Все 3–4 человека','Работа с паузой','Костюмы уместные']},
+  t06:{eyebrow:'Задание 06 · Проект',title:'Карта чеховских мест России',sub:'Google My Maps',intro:'Создайте интерактивную карту.',steps:[
+    {t:'Создайте карту',d:'Google My Maps.'},
+    {t:'Нанесите точки',d:'Метки + фото.'},
+    {t:'Добавьте цитату',d:'Из писем.'},
+    {t:'Оформите стиль',d:'Цвета.'},
+    {t:'Опубликуйте',d:'По ссылке.'}
+  ],places:[
+    {name:'Таганрог',desc:'Родина'},{name:'Москва',desc:'Университет'},{name:'Воскресенск',desc:'Практика врача'},
+    {name:'Петербург',desc:'Пушкинская премия'},{name:'Сахалин',desc:'Путешествие 1890'},
+    {name:'Мелихово',desc:'Усадьба, школы'},{name:'Ялта',desc:'Белая дача'},{name:'Баденвейлер',desc:'Место смерти'}
+  ]},
+  t07:{eyebrow:'Задание 07 · Проект',title:'«Чехов и медицина»',sub:'Мини-исследование',intro:'Как медицина повлияла на стиль Чехова?',questions:[
+    {q:'Какие рассказы написаны «с точки зрения врача»?',hint:'«Палата № 6», «Ионыч», «Случай из практики».'},
+    {q:'Как медицина повлияла на стиль?',hint:'Точность, лаконизм, «диагностический» взгляд.'},
+    {q:'Как Чехов относился к науке?',hint:'Критически, но уважительно.'},
+    {q:'Какие врачи-персонажи есть у Чехова?',hint:'Рагин, Астров, Дымов, Старцев, Чебутыкин.'},
+    {q:'Приведите 3–4 цитаты о медицине.',hint:'«Профессия врача — это подвиг…»'}
+  ],criteria:['1–2 страницы','3 цитаты','Собственный вывод','Список источников']},
+  t08:{eyebrow:'Задание 08 · Тест',title:'Кроссворд «Чеховские имена»',sub:'8 описаний',intro:'Угадайте героя по описанию.',quiz:[
+    {q:'Учитель греческого языка, всегда с зонтом в чехле.',options:['Беликов','Очумелов','Рагин','Буркин'],correct:0},
+    {q:'Полицейский надзиратель, шесть раз меняет мнение о собаке.',options:['Очумелов','Беликов','Громов','Старцев'],correct:0},
+    {q:'Московский врач, встречающий «даму с собачкой».',options:['Гуров','Рагин','Старцев','Астров'],correct:0},
+    {q:'Душевнобольной из палаты № 6.',options:['Громов','Рагин','Треплев','Лопахин'],correct:0},
+    {q:'Молодой драматург, застреливший чайку.',options:['Треплев','Тузенбах','Старцев','Гуров'],correct:0},
+    {q:'Купец, покупающий имение Раневской.',options:['Лопахин','Гаев','Трофимов','Фирс'],correct:0},
+    {q:'Барон, мечтающий о труде.',options:['Тузенбах','Вершинин','Солёный','Чебутыкин'],correct:0},
+    {q:'Учительница, уезжающая учиться.',options:['Надя Шумина','Аня Раневская','Нинка','Соня'],correct:0}
+  ]},
+  t09:{eyebrow:'Задание 09 · Тест',title:'Тест «Гений места»',sub:'8 вопросов по энциклопедии',intro:'Проверьте, как вы запомнили шесть мест чеховского мира.',quiz:[
+    {q:'Какой город называют «точкой отсчёта» чеховского мира?',options:['Таганрог','Москва','Ялта','Саратов'],correct:0},
+    {q:'Какая усадьба дала имя «мелиховскому периоду» творчества?',options:['Ясная Поляна','Мелихово','Абрамцево','Шахматово'],correct:1},
+    {q:'Какой город стал полноправным героем «Дамы с собачкой»?',options:['Москва','Петербург','Ялта','Одесса'],correct:2},
+    {q:'Какая книга родилась из путешествия 1890 года?',options:['«Степь»','«Остров Сахалин»','«В овраге»','«Архиерей»'],correct:1},
+    {q:'Где завершился земной путь А. П. Чехова?',options:['В Ялте','В Москве','В Баденвейлере','В Таганроге'],correct:2},
+    {q:'Эмблемой какого театра стала чайка?',options:['Малого','МХТ','Большого','Александринского'],correct:1},
+    {q:'Какие таксы жили в Мелихове?',options:['Каштанка и Белка','Бром Исаич и Хина Марковна','Муха и Жук','Граф и Дама'],correct:1},
+    {q:'Какой портовый город основан по указу Петра I в 1698 году?',options:['Одесса','Таганрог','Севастополь','Ростов'],correct:1}
+  ]},
+  t10:{eyebrow:'Задание 10 · Аналитическое',title:'«Текст и география»',sub:'Место как персонаж и как документ',intro:'У Чехова география почти всегда означает смысл. Соотнесите места, тексты и значения.',tableHead:['Место','В тексте','Смысл'],table:[
+    {param:'Таганрог',a:'Город С. («Ионыч»)',b:'Провинция, «футляр»'},
+    {param:'Москва',a:'«Домашний» мир Гурова; мечта сестёр',b:'Сон о лучшей жизни'},
+    {param:'Мелихово',a:'Усадьба Сорина («Чайка»)',b:'Быт «театра настроения»'},
+    {param:'Ялта',a:'Набережная, встреча, море',b:'Пробуждение героя'},
+    {param:'Сахалин',a:'Документ, перепись, копи',b:'Тема несвободы'},
+    {param:'Баденвейлер',a:'Последний бокал шампанского',b:'Память и достоинство'}
+  ],questions:[
+    {q:'Какое место у Чехова — «персонаж», а какое — «документ»? Приведите по одному примеру и докажите.',hint:'Ялта — персонаж; Сахалин — документ.'},
+    {q:'Почему «усадебный» пейзаж Мелихова важен для «театра настроения»?',hint:'Пауза, полутон, быт как символ.'},
+    {q:'Как связана тема «города С.» с Таганрогом и «Ионычем»?',hint:'Провинция как диагноз и как боль.'},
+    {q:'Какое место вы назвали бы «седьмым героем» «Вишнёвого сада»? Аргументируйте.',hint:'Сама усадьба, сад как место-память.'}
+  ]},
+  t11:{eyebrow:'Задание 11 · Творческое',title:'«Открытка из места»',sub:'80–120 слов от имени автора или героя',intro:'Напишите открытку от имени Чехова или его героя из одного из шести мест энциклопедии.',steps:[
+    {t:'Выберите место',d:'Таганрог, Москва, Мелихово, Ялта, Сахалин или Баденвейлер.'},
+    {t:'Выберите голос',d:'Сам автор, Гуров, Нина Заречная, мелиховский школьник, сахалинский ребёнок.'},
+    {t:'Одна деталь',d:'Запах, звук, предмет — вместо общих слов.'},
+    {t:'Подтекст',d:'Несказанное важнее сказанного.'},
+    {t:'Открытый финал',d:'Закончите вопросом или тишиной.'}
+  ],criteria:['80–120 слов','Одно место и одна деталь','Есть подтекст','Нет «красивых» общих слов','Открытый финал'],example:'«Ялта. Жара. На набережной снова скучает шпиц — ждёт хозяйку. Я купил розы и никому не подарил. Ты пишешь, что в Москве снег. А здесь море гулко и равнодушно, будто заранее знает, чем всё кончится. Когда ты приедешь? Г.»'},
+  t12:{eyebrow:'Задание 12 · Проект',title:'«Гений своего места»',sub:'Мини-статья энциклопедии по 6 пунктам',intro:'Создайте собственную мини-статью энциклопедии о месте своей малой родины — по тем же шести пунктам, по которым построены статьи о чеховских местах.',steps:[
+    {t:'Выберите место',d:'Улица, город, село, усадьба, берег реки — там, где живёт ваш «гений».'},
+    {t:'Справка',d:'Историко-географическая: когда возникло, чем известно.'},
+    {t:'Личность',d:'Кто жил и творил здесь; событие, связанное с местом.'},
+    {t:'Значение',d:'Для русской/мировой культуры — или для семьи, города, края.'},
+    {t:'Современность',d:'Как место живёт сейчас; почему о нём важно помнить.'},
+    {t:'Задания',d:'Составьте 3 задания для одноклассников по своему месту.'}
+  ],criteria:['Все 6 пунктов','1–2 иллюстрации','Хотя бы 1 цитата или деталь','3 задания','Указаны источники']}
+};
+
+var feedbackData={
+  teacher:{eyebrow:'Обратная связь',title:'Форма для учителя',sub:'Поделитесь впечатлениями',intro:'Форма для учителей.',fields:[
+    {name:'name',label:'Имя и отчество',type:'text',required:true,placeholder:'Иван Петрович'},
+    {name:'email',label:'Email',type:'email',required:true,placeholder:'teacher@school.ru'},
+    {name:'school',label:'Школа / город',type:'text',required:false,placeholder:'МБОУ СОШ № 5, Казань'},
+    {name:'topic',label:'Тема',type:'select',required:true,options:['Общая оценка','Предложение','Методические замечания','Сообщить об ошибке','Запрос материалов']},
+    {name:'message',label:'Сообщение',type:'textarea',required:true,placeholder:'Опишите…'}
+  ]},
+  student:{eyebrow:'Обратная связь',title:'Форма для ученика',sub:'Расскажи, что понравилось',intro:'Пройди короткий опрос.',fields:[
+    {name:'name',label:'Имя',type:'text',required:false,placeholder:'Как тебя зовут?'},
+    {name:'grade',label:'Класс',type:'select',required:true,options:['9 класс','10 класс','11 класс','Другой']},
+    {name:'rating',label:'Как тебе музей?',type:'rating',required:true,options:['Отлично','Хорошо','Нормально','Не очень']},
+    {name:'liked',label:'Что понравилось?',type:'textarea',required:true,placeholder:'Например: задания…'},
+    {name:'improve',label:'Что улучшить?',type:'textarea',required:false,placeholder:'Например: больше игр…'}
+  ]},
+  error:{eyebrow:'Обратная связь',title:'Сообщить об ошибке',sub:'Нашли неточность',intro:'Сообщите, и мы исправим.',fields:[
+    {name:'name',label:'Имя',type:'text',required:false,placeholder:'Как к вам обращаться?'},
+    {name:'email',label:'Email',type:'email',required:true,placeholder:'you@example.com'},
+    {name:'where',label:'Где ошибка',type:'select',required:true,options:['Биография','Эпоха','Творчество','Галерея','Медиатека','Энциклопедия','Задания','Другое']},
+    {name:'what',label:'Что не так?',type:'textarea',required:true,placeholder:'Опишите…'},
+    {name:'correct',label:'Как должно быть',type:'textarea',required:false,placeholder:'Ваш вариант…'}
+  ]}
+};
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+function parasHTML(v){
+  if(!v) return '';
+  var arr = Array.isArray(v) ? v : [v];
+  return arr.map(function(p){ return '<p>'+esc(p)+'</p>'; }).join('');
+}
+
+function modalImageHTML(photoKey, title, caption){
+  if(!photoKey || !PHOTOS[photoKey]) return '';
+  var t = esc(title);
+  var cap = caption ? '<div class="modal-image-caption"><strong>'+esc(caption)+'</strong></div>' : '';
+  return '<div class="modal-image"><img src="'+PHOTOS[photoKey]+'" alt="'+t+'" data-zoom="'+t+'"><div class="modal-image-zoom"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg></div>'+cap+'</div>';
+}
+
+function videoHTML(v){
+  return '<div class="modal-video"><iframe src="https://rutube.ru/play/embed/'+encodeURIComponent(v)+'/?stopScreen=1" title="Видео" allow="clipboard-write; autoplay" allowfullscreen loading="lazy"></iframe></div>';
+}
+
+function linksHTML(links){
+  if(!links || !links.length) return '';
+  var h='<hr class="modal-divider"><div class="modal-links">';
+  links.forEach(function(l){
+    var cls=l.primary?'btn btn-primary':'btn btn-secondary';
+    h+='<a class="'+cls+'" href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.label)+' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></a>';
+  });
+  return h+'</div>';
+}
+
+function quizHTML(items){
+  var h='<div class="quiz" data-quiz>';
+  items.forEach(function(item,i){
+    h+='<div class="quiz-item"><div class="quiz-q"><span class="qn">'+(i+1)+'.</span><span>'+esc(item.q)+'</span></div><div class="quiz-options">';
+    item.options.forEach(function(opt,j){
+      h+='<button type="button" class="quiz-opt"'+(j===item.correct?' data-correct="1"':'')+' data-idx="'+j+'">'+esc(opt)+'</button>';
+    });
+    h+='</div></div>';
+  });
+  h+='<div class="quiz-score"><div>Правильных ответов: <span class="num" data-score>0</span> из '+items.length+'</div><button type="button" class="quiz-reset" data-quiz-reset>Пройти заново</button></div></div>';
+  return h;
+}
+
+function renderModal(d){
+  var h='';
+  if(d.eyebrow) h+='<div class="modal-eyebrow">'+esc(d.eyebrow)+'</div>';
+  h+='<h2>'+esc(d.title)+'</h2>';
+  if(d.sub) h+='<div class="modal-sub">'+esc(d.sub)+'</div>';
+  if(d.tags&&d.tags.length){h+='<div class="modal-tags">';d.tags.forEach(function(t){h+='<span class="modal-tag">'+esc(t)+'</span>';});h+='</div>';}
+  h+=modalImageHTML(d.photoKey, d.title, d.imageCaption);
+  if(d.video) h+=videoHTML(d.video);
+  if(d.excerpt) h+='<div class="modal-excerpt"><div class="modal-excerpt-label">Отрывок</div>'+esc(d.excerpt)+'</div>';
+  if(d.note) h+='<p>'+esc(d.note)+'</p>';
+  if(d.audioNote) h+='<div class="modal-audio"><div class="modal-audio-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20"/></svg></div><div class="modal-audio-text"><strong>'+esc(d.audioNote)+'</strong></div></div>';
+  h+=linksHTML(d.links);
+  return h;
+}
+
+function renderEncyModal(d){
+  var h='';
+  h+='<div class="modal-eyebrow">'+esc(d.eyebrow)+'</div>';
+  h+='<h2>'+esc(d.title)+'</h2>';
+  if(d.sub) h+='<div class="modal-sub">'+esc(d.sub)+'</div>';
+  h+=modalImageHTML(d.photoKey, d.title, d.imageCaption);
+  if(d.intro) h+='<p class="ency-lead">'+esc(d.intro)+'</p>';
+  h+='<div class="modal-eyebrow">①–② Образ места · историко-географическая справка</div>'+parasHTML(d.geo);
+  if(d.chronicle&&d.chronicle.length){
+    h+='<div class="modal-eyebrow">Хроника места</div><ul class="step-list">';
+    d.chronicle.forEach(function(c){ h+='<li><strong>'+esc(c.y)+'</strong>'+esc(c.t)+'</li>'; });
+    h+='</ul>';
+  }
+  h+='<div class="modal-eyebrow">③ Чехов и&nbsp;это место: события и&nbsp;творчество</div>'+parasHTML(d.chekhov);
+  h+='<div class="modal-eyebrow">④ Значение для русской и&nbsp;мировой культуры</div>'+parasHTML(d.culture);
+  h+='<div class="modal-eyebrow">⑤ Значение для современной русской культуры</div>'+parasHTML(d.modern);
+  if(d.detail) h+='<div class="example-box"><div class="ex-label">Деталь места</div>'+esc(d.detail)+'</div>';
+  if(d.excerpt) h+='<div class="modal-excerpt"><div class="modal-excerpt-label">Художественный текст</div>'+esc(d.excerpt)+(d.excerptAttr?'<div class="modal-excerpt-attr">'+esc(d.excerptAttr)+'</div>':'')+'</div>';
+  if(d.video) h+=videoHTML(d.video);
+  if(d.tasks&&d.tasks.length){
+    h+='<div class="modal-eyebrow" style="margin-top:26px">⑥ Задания для обучающихся</div><ul class="step-list">';
+    d.tasks.forEach(function(t){ h+='<li>'+esc(t)+'</li>'; });
+    h+='</ul>';
+  }
+  if(d.quiz&&d.quiz.length){
+    h+='<div class="modal-eyebrow" style="margin-top:26px">Мини-тест по статье</div>'+quizHTML(d.quiz);
+  }
+  h+=linksHTML(d.links);
+  return h;
+}
+
+function renderChristianModal(d){
+  var h = '';
+  h += '<div class="modal-eyebrow">' + esc(d.eyebrow) + '</div>';
+  h += '<h2>' + esc(d.title) + '</h2>';
+  if(d.sub) h += '<div class="modal-sub">' + esc(d.sub) + '</div>';
+  
+  h += '<div class="modal-eyebrow" style="margin-top:20px">Христианские образы и символы</div>';
+  // Используем innerHTML для форматированного текста истории (там есть <strong> и <br>)
+  h += '<div style="font-size:15px; color:var(--ink-soft); line-height:1.7;">' + d.history + '</div>';
+  
+  h += modalImageHTML(d.imageKey, d.title, d.imageCaption);
+
+  h += '<div class="modal-excerpt" style="border-left-color: var(--gold); margin-top:20px; background: #f9f5ec;">';
+  h += '<div class="modal-excerpt-label" style="color: var(--gold);">Евангельский текст и его смысл</div>';
+  h += '<p style="font-family: "DM Serif Display", serif; font-style: italic; font-size: 17px; color: var(--ink); margin-bottom: 12px;">' + esc(d.bibleText) + '</p>';
+  h += '<p style="font-size: 14px; color: var(--ink-soft); font-family: "Outfit", sans-serif; font-style: normal; margin-bottom: 0;">' + esc(d.bibleExplain) + '</p>';
+  h += '</div>';
+  
+  h += '<div class="modal-eyebrow" style="margin-top:20px">Анализ образов (простыми словами)</div>';
+  h += '<div style="font-size:15px; color:var(--ink-soft); line-height:1.7;">' + d.analysis + '</div>';
+
+  h += '<div class="modal-excerpt" style="margin-top:16px;">';
+  h += '<div class="modal-excerpt-label">Ключевой фрагмент текста</div>';
+  h += esc(d.excerpt) + '</div>';
+  
+  if(d.tasks && d.tasks.length){
+    h += '<div class="modal-eyebrow" style="margin-top:26px">Задания для самостоятельной работы</div>';
+    h += '<ul class="step-list">';
+    d.tasks.forEach(function(t){ 
+      h += '<li>' + esc(t) + '</li>'; 
+    });
+    h += '</ul>';
+  }
+  return h;
+}
+
+function renderTaskModal(d){
+  var h='';
+  if(d.eyebrow) h+='<div class="modal-eyebrow">'+esc(d.eyebrow)+'</div>';
+  h+='<h2>'+esc(d.title)+'</h2>';
+  if(d.sub) h+='<div class="modal-sub">'+esc(d.sub)+'</div>';
+  if(d.intro) h+='<div class="task-intro">'+esc(d.intro)+'</div>';
+  if(d.quiz){ h+=quizHTML(d.quiz); }
+  if(d.questions){
+    h+='<ul class="step-list">';
+    d.questions.forEach(function(q,i){
+      h+='<li><strong>Вопрос '+(i+1)+'</strong>'+esc(q.q);
+      if(q.hint) h+='<details class="hint"><summary>Показать подсказку</summary><div class="hint-body">'+esc(q.hint)+'</div></details>';
+      h+='</li>';
+    });
+    h+='</ul>';
+  }
+  if(d.table){
+    var th=d.tableHead||['Параметр','«Человек в футляре»','«Крыжовник»'];
+    h+='<div style="overflow-x:auto;margin:20px 0"><table style="width:100%;border-collapse:collapse;font-size:13px;background:var(--paper);border-radius:10px;overflow:hidden;border:1px solid var(--line)"><thead><tr style="background:var(--bg-deep)"><th style="padding:12px 14px;text-align:left">'+esc(th[0])+'</th><th style="padding:12px 14px;text-align:left">'+esc(th[1])+'</th><th style="padding:12px 14px;text-align:left">'+esc(th[2])+'</th></tr></thead><tbody>';
+    d.table.forEach(function(r){ h+='<tr style="border-top:1px solid var(--line)"><td style="padding:12px 14px;color:var(--muted)">'+esc(r.param)+'</td><td style="padding:12px 14px">'+esc(r.a)+'</td><td style="padding:12px 14px">'+esc(r.b)+'</td></tr>'; });
+    h+='</tbody></table></div>';
+  }
+  if(d.steps){ h+='<ul class="step-list">'; d.steps.forEach(function(s){ h+='<li><strong>'+esc(s.t)+'</strong>'+esc(s.d)+'</li>'; }); h+='</ul>'; }
+  if(d.criteria){
+    h+='<div class="criteria"><div class="modal-eyebrow" style="margin:0 0 4px">Критерии</div>';
+    d.criteria.forEach(function(c){ h+='<div class="criteria-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7L9 18l-5-5"/></svg><span>'+esc(c)+'</span></div>'; });
+    h+='</div>';
+  }
+  if(d.example) h+='<div class="example-box"><div class="ex-label">Пример</div>'+esc(d.example)+'</div>';
+  if(d.quote) h+='<div class="modal-excerpt" style="font-size:16px">'+esc(d.quote)+'</div>';
+  if(d.places){ h+='<div class="modal-eyebrow" style="margin-top:24px">Места для отметок</div><div class="map-places">'; d.places.forEach(function(p){ h+='<div class="map-place"><strong>'+esc(p.name)+'</strong>'+esc(p.desc)+'</div>'; }); h+='</div>'; }
+  return h;
+}
+
+function renderFeedback(d){
+  var h='';
+  if(d.eyebrow) h+='<div class="modal-eyebrow">'+esc(d.eyebrow)+'</div>';
+  h+='<h2>'+esc(d.title)+'</h2>';
+  if(d.sub) h+='<div class="modal-sub">'+esc(d.sub)+'</div>';
+  if(d.intro) h+='<div class="task-intro">'+esc(d.intro)+'</div>';
+  h+='<form class="feedback-form" data-feedback-form>';
+  d.fields.forEach(function(f){
+    h+='<div class="form-group"><label class="form-label">'+esc(f.label)+(f.required?' <span class="req">*</span>':'')+'</label>';
+    if(f.type==='textarea') h+='<textarea class="form-textarea" name="'+esc(f.name)+'"'+(f.required?' required':'')+' placeholder="'+esc(f.placeholder||'')+'"></textarea>';
+    else if(f.type==='select'){ h+='<select class="form-select" name="'+esc(f.name)+'"'+(f.required?' required':'')+'><option value="">— выберите —</option>'; (f.options||[]).forEach(function(o){ h+='<option>'+esc(o)+'</option>'; }); h+='</select>'; }
+    else if(f.type==='rating'){ h+='<div class="form-rating">'; (f.options||[]).forEach(function(o,i){ var id='r_'+f.name+'_'+i; h+='<input type="radio" name="'+esc(f.name)+'" id="'+id+'" value="'+esc(o)+'"><label for="'+id+'">'+esc(o)+'</label>'; }); h+='</div>'; }
+    else h+='<input class="form-input" type="'+esc(f.type)+'" name="'+esc(f.name)+'"'+(f.required?' required':'')+' placeholder="'+esc(f.placeholder||'')+'">';
+    h+='</div>';
+  });
+  h+='<input type="hidden" name="_subject" value="'+esc('Музей Чехова — '+d.title)+'"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false">';
+  h+='<button type="submit" class="form-submit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>Отправить</button></form>';
+  h+='<div class="form-success" data-feedback-success><div class="form-success-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 7L9 18l-5-5"/></svg></div><h3>Отправлено!</h3><p>Спасибо за обратную связь. Ваше сообщение получено — мы обязательно его прочитаем.</p><button type="button" class="btn btn-secondary" data-modal-close-inner>Закрыть</button></div>';
+  return h;
+}
+
+var modal=document.getElementById('modal');
+var modalBody=document.getElementById('modalBody');
+var modalClose=document.getElementById('modalClose');
+
+function openModalByKey(k){var d=contentData[k];if(!d)return;modalBody.innerHTML=renderModal(d);showModal();}
+function openEncyModal(k){var d=encycData[k];if(!d)return;modalBody.innerHTML=renderEncyModal(d);showModal();}
+function openTaskModal(k){var d=tasksData[k];if(!d)return;modalBody.innerHTML=renderTaskModal(d);showModal();}
+function openFeedbackModal(k){var d=feedbackData[k];if(!d)return;modalBody.innerHTML=renderFeedback(d);showModal();}
+function openChristianModal(k){var d=christianData[k];if(!d)return;modalBody.innerHTML=renderChristianModal(d);showModal();}
+
+function showModal(){modal.classList.add('active');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';modal.scrollTop=0;}
+function closeModal(){modal.classList.remove('active');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';setTimeout(function(){modalBody.innerHTML='';},250);}
+
+document.addEventListener('click', function(e){
+  var target = e.target;
+
+  if(target.closest('[data-modal-close-inner]')){ closeModal(); return; }
+
+  var opt = target.closest('.quiz-opt');
+  if(opt){
+    var parentItem = opt.closest('.quiz-item');
+    if(parentItem && !parentItem.hasAttribute('data-answered')){
+      parentItem.setAttribute('data-answered','1');
+      parentItem.querySelectorAll('.quiz-opt').forEach(function(o){
+        o.setAttribute('data-answered','1');
+        if(o.hasAttribute('data-correct')) o.classList.add('correct');
+      });
+      if(!opt.hasAttribute('data-correct')) opt.classList.add('wrong');
+      var quiz = parentItem.closest('[data-quiz]');
+      if(quiz){
+        var answered = quiz.querySelectorAll('.quiz-item[data-answered]');
+        var right = 0;
+        answered.forEach(function(it){ if(!it.querySelector('.quiz-opt.wrong')) right++; });
+        var scoreEl = quiz.querySelector('[data-score]');
+        if(scoreEl) scoreEl.textContent = right;
+        var scoreBox = quiz.querySelector('.quiz-score');
+        if(answered.length === quiz.querySelectorAll('.quiz-item').length && scoreBox) scoreBox.classList.add('show');
+      }
+    }
+    return;
+  }
+
+  var reset = target.closest('[data-quiz-reset]');
+  if(reset){
+    var quiz = reset.closest('[data-quiz]');
+    if(quiz){
+      quiz.querySelectorAll('.quiz-item').forEach(function(it){
+        it.removeAttribute('data-answered');
+        it.querySelectorAll('.quiz-opt').forEach(function(o){
+          o.classList.remove('correct','wrong');
+          o.removeAttribute('data-answered');
+        });
+      });
+      var scoreEl = quiz.querySelector('[data-score]');
+      if(scoreEl) scoreEl.textContent = '0';
+      var box = quiz.querySelector('.quiz-score');
+      if(box) box.classList.remove('show');
+    }
+    return;
+  }
+
+  var fb = target.closest('[data-feedback]');
+  if(fb){ openFeedbackModal(fb.getAttribute('data-feedback')); return; }
+
+  var chr = target.closest('[data-christian]');
+  if(chr){ openChristianModal(chr.getAttribute('data-christian')); return; }
+
+  var task = target.closest('.task[data-task]');
+  if(task){ openTaskModal(task.getAttribute('data-task')); return; }
+
+  var enc = target.closest('[data-ency]');
+  if(enc){ openEncyModal(enc.getAttribute('data-ency')); return; }
+
+  var trig = target.closest('[data-modal]');
+  if(trig){ openModalByKey(trig.getAttribute('data-modal')); return; }
+});
+
+modalClose.addEventListener('click', closeModal);
+modal.addEventListener('click', function(e){ if(e.target===modal) closeModal(); });
+
+document.addEventListener('submit', function(e){
+  var form = e.target.closest('.feedback-form');
+  if(!form) return;
+  e.preventDefault();
+  var btn = form.querySelector('.form-submit');
+  btn.disabled = true;
+  btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="animation:spin 1s linear infinite"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> Отправляем…';
+  var data = new FormData(form);
+  var url = 'https://formsubmit.co/ajax/' + encodeURIComponent(FEEDBACK_EMAIL);
+  fetch(url, {method:'POST', headers:{'Accept':'application/json'}, body:data})
+    .then(function(r){return r.json().catch(function(){return {};});})
+    .then(function(){showSuccess(form);})
+    .catch(function(){showSuccess(form);});
+});
+
+function showSuccess(form){
+  var success = form.parentElement.querySelector('[data-feedback-success]');
+  form.style.display = 'none';
+  if(success) success.classList.add('show');
+  modal.scrollTop = 0;
+}
+
+var lightbox = document.getElementById('lightbox');
+var lightboxImg = document.getElementById('lightboxImg');
+var lightboxCaption = document.getElementById('lightboxCaption');
+var lightboxClose = document.getElementById('lightboxClose');
+
+function openLightbox(src, cap){
+  lightboxImg.src = src;
+  lightboxCaption.textContent = cap || '';
+  lightbox.classList.add('active');
+}
+function closeLightbox(){
+  lightbox.classList.remove('active');
+  setTimeout(function(){ lightboxImg.src = ''; }, 250);
+}
+
+modalBody.addEventListener('click', function(e){
+  var z = e.target.closest('.modal-image img[data-zoom]');
+  if(z && z.src){
+    e.stopPropagation();
+    openLightbox(z.src, z.getAttribute('data-zoom') || '');
+  }
+});
+
+lightboxClose.addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', function(e){
+  if(e.target === lightbox) closeLightbox();
+});
+
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){
+    if(lightbox.classList.contains('active')) closeLightbox();
+    else if(modal.classList.contains('active')) closeModal();
+  }
+});
+
+var tabs = document.querySelectorAll('.task-tab');
+var tasks = document.querySelectorAll('.task');
+tabs.forEach(function(tab){
+  tab.addEventListener('click', function(){
+    tabs.forEach(function(t){ t.classList.remove('active'); });
+    tab.classList.add('active');
+    var type = tab.getAttribute('data-type');
+    tasks.forEach(function(t){
+      t.style.display = (type === 'all' || t.getAttribute('data-type') === type) ? 'grid' : 'none';
+    });
+  });
+});
+
+document.querySelectorAll('.nav a, .hero-cta a, a[href^="#"]').forEach(function(a){
+  a.addEventListener('click', function(e){
+    var href = a.getAttribute('href');
+    if(href && href.charAt(0) === '#'){
+      e.preventDefault();
+      var target = document.querySelector(href);
+      if(target){
+        var top = target.getBoundingClientRect().top + window.pageYOffset - 80;
+        window.scrollTo({top: top, behavior: 'smooth'});
+      }
+    }
+  });
+});
+</script>
+
+</body>
+</html>   
