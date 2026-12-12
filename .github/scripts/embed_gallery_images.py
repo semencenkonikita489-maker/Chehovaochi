@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download missing gallery images and inline every image into a portable offline index.html."""
+"""Download missing gallery images and inline all gallery images into one offline HTML file."""
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse, unquote
@@ -18,16 +18,14 @@ class ImgParser(HTMLParser):
         self.images = []
     def handle_starttag(self, tag, attrs):
         if tag.lower() == "img":
-            a = dict(attrs)
-            src = a.get("src", "")
+            src = dict(attrs).get("src", "")
             if src.startswith(("http://", "https://")):
                 self.images.append(src)
 
 p = ImgParser()
 p.feed(page)
 urls = list(dict.fromkeys(p.images))
-mapping = {}
-failed = []
+mapping, failed = {}, []
 for url in urls:
     digest = hashlib.sha256(url.encode()).hexdigest()[:16]
     ext = Path(unquote(urlparse(url).path)).suffix.lower()
@@ -44,30 +42,27 @@ for url in urls:
         target = target.with_suffix(extmap.get(ctype, ext))
         target.write_bytes(data)
         mapping[url] = target.as_posix()
-        print("DOWNLOADED", target, len(data))
     except Exception as e:
         failed.append((url, str(e)))
         print("FAILED", url, str(e))
 
-# Rewrite remote sources to local files first; keep text/captions intact.
-img_re = re.compile(r"<img\\b[^>]*>", re.I | re.S)
+img_re = re.compile(r"<img\b[^>]*>", re.I | re.S)
 def localize(match):
     tag = match.group(0)
-    m = re.search(r'\\bsrc\\s*=\\s*(["\\'])(.*?)\\1', tag, re.I | re.S)
+    m = re.search(r"\bsrc\s*=\s*(['\"])(.*?)\1", tag, re.I | re.S)
     if not m: return tag
     old = m.group(2)
-    if old.startswith(("http://","https://")):
+    if old.startswith(("http://", "https://")):
         if old not in mapping: return ""
         local = mapping[old]
         tag = tag[:m.start(2)] + local + tag[m.end(2):]
-        tag = re.sub(r'(\\bdata-full\\s*=\\s*)(["\\']).*?\\2', lambda x:x.group(1)+x.group(2)+local+x.group(2), tag, flags=re.I|re.S)
+        tag = re.sub(r"(\bdata-full\s*=\s*)(['\"]).*?\2", lambda x:x.group(1)+x.group(2)+local+x.group(2), tag, flags=re.I|re.S)
     return tag
 
 page = img_re.sub(localize, page)
 
-# Convert all gallery image paths into data URIs: index.html now works as a single offline file.
 def inline_attr(match):
-    path = match.group(2)
+    path = match.group(3)
     if not path.startswith("assets/gallery/"): return match.group(0)
     file = ROOT / path
     if not file.is_file():
@@ -75,15 +70,15 @@ def inline_attr(match):
         return match.group(0)
     mime = mimetypes.guess_type(file.name)[0] or "application/octet-stream"
     data = base64.b64encode(file.read_bytes()).decode("ascii")
-    return match.group(1) + "data:" + mime + ";base64," + data + match.group(3)
+    return match.group(1) + match.group(2) + "data:" + mime + ";base64," + data + match.group(2)
 
-page = re.sub(r'((?:src|data-full)\\s*=\\s*)(["\\'])(assets/gallery/[^"\\']+)\\2', inline_attr, page, flags=re.I)
+page = re.sub(r"((?:src|data-full)\s*=\s*)(['\"])(assets/gallery/[^'\"]+)\2", inline_attr, page, flags=re.I)
 HTML.write_text(page, encoding="utf-8")
-remaining = re.findall(r'(?:src|data-full)\\s*=\\s*["\\']assets/gallery/[^"\\']+', page, re.I)
-embedded = len(re.findall(r'data:image/[^;]+;base64,', page))
+remaining = re.findall(r"(?:src|data-full)\s*=\s*['\"]assets/gallery/[^'\"]+", page, re.I)
+embedded = len(re.findall(r"data:image/[^;]+;base64,", page))
 Path("gallery-image-download-report.txt").write_text(
-    f"Embedded images in index.html: {embedded}\\nMissing local references: {len(remaining)}\\n" +
-    "".join(f"FAILED DOWNLOAD: {u}\\n  {e}\\n" for u,e in failed), encoding="utf-8")
+    f"Embedded image references: {embedded}\nMissing local references: {len(remaining)}\n" +
+    "".join(f"FAILED DOWNLOAD: {u}\n  {e}\n" for u,e in failed), encoding="utf-8")
 if remaining: sys.exit("Some gallery image paths were not embedded.")
 if embedded == 0: sys.exit("No embedded images found.")
 print(f"SUCCESS: {embedded} image references embedded directly into index.html.")
