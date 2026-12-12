@@ -4,7 +4,7 @@ on:
     branches: [main]
     paths:
       - "index.html"
-      - ".github/workflows/embed-gallery-images.yml"
+      - ".github/workflows/embed-gallery-images.yml"\n      - ".github/scripts/embed_gallery_images.py"
   workflow_dispatch:
 permissions:
   contents: write
@@ -22,9 +22,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Download original gallery images and rewrite HTML
+      - name: Download missing images and inline all gallery images into offline HTML
         run: python .github/scripts/embed_gallery_images.py
-      - name: Commit local image assets
+      - name: Commit self-contained offline HTML
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
