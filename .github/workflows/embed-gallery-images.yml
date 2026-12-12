@@ -4,7 +4,8 @@ on:
     branches: [main]
     paths:
       - "index.html"
-      - ".github/workflows/embed-gallery-images.yml"\n      - ".github/scripts/embed_gallery_images.py"
+      - ".github/workflows/embed-gallery-images.yml"
+      - ".github/scripts/embed_gallery_images.py"
   workflow_dispatch:
 permissions:
   contents: write
