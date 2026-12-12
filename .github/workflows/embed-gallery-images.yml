@@ -1,0 +1,37 @@
+name: Download and embed gallery images
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - ".github/workflows/embed-gallery-images.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: gallery-image-embedding
+  cancel-in-progress: false
+jobs:
+  embed:
+    if: "!contains(github.event.head_commit.message, '[gallery-assets]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download original gallery images and rewrite HTML
+        run: python .github/scripts/embed_gallery_images.py
+      - name: Commit local image assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html assets/gallery gallery-image-download-report.txt
+          if git diff --cached --quiet; then
+            echo "No image changes to commit."
+          else
+            git commit -m "Embed gallery images locally [gallery-assets]"
+            git push
+          fi
