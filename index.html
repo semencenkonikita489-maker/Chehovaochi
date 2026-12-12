@@ -283,6 +283,42 @@ footer ul li a:hover{opacity:1;color:var(--gold);}
   .quiz-options{padding-left:0;}
   .place-card{min-height:200px;}
 }
+
+/* Чеховская галерея */
+.gallery-intro{max-width:850px;color:var(--ink-soft);font-size:1.08rem;margin:18px 0 30px}
+.gallery-toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 26px}
+.gallery-chip{border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);padding:9px 15px;border-radius:999px;font:inherit;cursor:pointer;transition:.2s}
+.gallery-chip.active,.gallery-chip:hover{background:var(--primary);border-color:var(--primary);color:#fff}
+.anton-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.gallery-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 5px 18px #3b2b1710;display:flex;flex-direction:column}
+.gallery-card[hidden]{display:none}
+.gallery-card figure{margin:0;background:#e4dccb;overflow:hidden;aspect-ratio:4/3}
+.gallery-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s}
+.gallery-card:hover img{transform:scale(1.035)}
+.gallery-card figcaption{padding:16px 17px 18px}
+.gallery-card h3{font:600 1.12rem 'DM Serif Display',serif;margin-bottom:7px}
+.gallery-card p{color:var(--ink-soft);font-size:.92rem;line-height:1.55}
+.gallery-card .gallery-meta{display:block;color:var(--muted);font-size:.78rem;margin-top:10px}
+.gallery-source-note{font-size:.85rem;color:var(--muted);margin:18px 0 0}
+.gallery-source-note a{color:var(--primary);text-decoration:underline;text-underline-offset:3px}
+.gallery-task-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px}
+.gallery-task{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px}
+.gallery-task .task-kicker{font-size:.74rem;letter-spacing:.13em;text-transform:uppercase;color:var(--primary);font-weight:600;margin-bottom:8px}
+.gallery-task h3{font:1.35rem 'DM Serif Display',serif;margin-bottom:10px}
+.gallery-task p,.gallery-task li{color:var(--ink-soft);font-size:.94rem}
+.gallery-task label{display:block;font-size:.88rem;color:var(--ink-soft);margin:13px 0 6px}
+.gallery-task select,.gallery-task textarea,.gallery-task input[type=text]{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fffdf8;color:var(--ink);font:inherit}
+.gallery-task textarea{min-height:110px;resize:vertical}
+.gallery-task .btn{margin-top:12px;cursor:pointer}
+.gallery-feedback{margin-top:12px;padding:10px 12px;border-radius:9px;background:#eee8da;color:var(--ink-soft);font-size:.9rem;display:none}
+.gallery-feedback.show{display:block}
+.gallery-task .choice-list{display:grid;gap:8px;margin-top:12px}
+.gallery-task .choice-list label{display:flex;align-items:flex-start;gap:9px;margin:0;padding:9px 10px;background:#f4eee2;border-radius:9px;cursor:pointer}
+.gallery-task .choice-list input{margin-top:5px;accent-color:var(--primary)}
+.gallery-task .rubric{font-size:.84rem;color:var(--muted);margin-top:10px}
+@media(max-width:900px){.anton-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.anton-gallery,.gallery-task-grid{grid-template-columns:1fr}.gallery-task{padding:18px}.gallery-card figure{aspect-ratio:16/10}}
+
 </style>
 </head>
 <body>
@@ -307,6 +343,7 @@ footer ul li a:hover{opacity:1;color:var(--gold);}
       <a href="#biography">Биография</a><a href="#epoch">Эпоха</a><a href="#works">Творчество</a>
       <a href="#gallery">Галерея</a><a href="#media">Медиа</a><a href="#encyclopedia">Энциклопедия</a>
       <a href="#christian-images">Христианские образы</a>
+      <a href="#chekhov-gallery">Чеховская галерея</a>
       <a href="#tasks">Задания</a>
     </nav>
   </div>
@@ -315,7 +352,7 @@ footer ul li a:hover{opacity:1;color:var(--gold);}
 <section id="top" class="hero">
   <div class="hero-eyebrow">Электронный образовательный ресурс</div>
   <h1>Антон Павлович <em>Чехов</em><br>живой голос русской литературы</h1>
-  <p class="hero-lead">Интерактивный музей писателя, изучаемого в&nbsp;9–11&nbsp;классах: биография, эпоха, тексты, иллюстрации, спектакли, энциклопедия «Гений места», христианские образы и&nbsp;12 заданий для самостоятельной работы.</p>
+  <p class="hero-lead">Интерактивный музей писателя, изучаемого в&nbsp;9–11&nbsp;классах: биография, эпоха, тексты, иллюстрации, спектакли, энциклопедия «Гений места», христианские образы, Чеховская галерея и&nbsp;интерактивные задания для самостоятельной работы.</p>
   <div class="hero-meta">
     <div class="hero-meta-item"><span class="hero-meta-label">Писатель</span><span class="hero-meta-value">А.&nbsp;П.&nbsp;Чехов</span></div>
     <div class="hero-meta-item"><span class="hero-meta-label">Годы жизни</span><span class="hero-meta-value">1860–1904</span></div>
@@ -498,6 +535,108 @@ footer ul li a:hover{opacity:1;color:var(--gold);}
     <p style="margin-top:16px; font-style:italic; font-size:14px; color:var(--ink-soft);">Во всех трёх рассказах Чехов показывает: христианские образы — не абстракция, а живая сила, которая отзывается в слезе вдовы у костра, в тоске архиерея по матери, в тихой песне Липы на большой дороге.</p>
   </div>
 
+</section>
+
+
+<section id="chekhov-gallery" class="section">
+  <div class="section-heading">
+    <div class="section-kicker">Визуальная история писателя</div>
+    <h2>Чеховская <em>галерея</em></h2>
+    <p class="section-lead">Лицо писателя, пространство его жизни, люди его круга и художественные прочтения произведений. Рассматривайте изображения как исторические и культурные источники: сравнивайте детали, композицию и авторскую интерпретацию.</p>
+  </div>
+  <p class="gallery-intro">Галерея объединяет портретные и документальные материалы о Чехове, фотографии ялтинского дома и окружения писателя, а также иллюстрации и сценические образы. Подписи передают сведения, указанные в источниках; там, где точная атрибуция отдельного изображения не установлена, она не додумывается.</p>
+  <div class="gallery-toolbar" role="group" aria-label="Фильтр галереи">
+    <button class="gallery-chip active" type="button" data-gallery-filter="all">Все материалы</button>
+    <button class="gallery-chip" type="button" data-gallery-filter="portrait">Портреты</button>
+    <button class="gallery-chip" type="button" data-gallery-filter="life">Жизнь и места</button>
+    <button class="gallery-chip" type="button" data-gallery-filter="illustration">Иллюстрации</button>
+    <button class="gallery-chip" type="button" data-gallery-filter="theatre">Театр</button>
+  </div>
+  <div class="anton-gallery">
+    <article class="gallery-card" data-gallery-kind="portrait"><figure><img loading="lazy" src="https://chehov-lit.ru/images/bio-3386/3386-7_0.jpg" alt="Портрет Антона Павловича Чехова работы Н. П. Ульянова" /></figure><figcaption><h3>А. П. Чехов. Портрет Н. П. Ульянова</h3><p>Портрет 1904 года — один из визуальных образов писателя последних лет жизни. Обратите внимание на сдержанность позы и отсутствие внешней театральности.</p><span class="gallery-meta">Н. П. Ульянов · 1904 · источник: chehov-lit.ru</span></figcaption></article>
+    <article class="gallery-card" data-gallery-kind="life"><figure><img loading="lazy" src="https://chehov-lit.ru/images/bio-3386/3386-7_1.jpg" alt="Ялтинская дача Чехова" /></figure><figcaption><h3>Дом Чехова в Ялте</h3><p>Фотография дачи, построенной для жизни писателя на юге. Дом и сад стали частью повседневного мира позднего Чехова.</p><span class="gallery-meta">Фотография · подпись источника: «Дача Чехова в Ялте»</span></figcaption></article>
+    <article class="gallery-card" data-gallery-kind="life"><figure><img loading="lazy" src="https://chehov-lit.ru/images/bio-3386/3386-7_2.jpg" alt="Чехов сажает деревья в саду ялтинской дачи" /></figure><figcaption><h3>Чехов в саду своей дачи</h3><p>На снимке 1903 года писатель занят посадкой деревьев. Садоводство было для него не только отдыхом, но и способом деятельного преобразования пространства.</p><span class="gallery-meta">Фотография · 1903 · источник: chehov-lit.ru</span></figcaption></article>
+    <article class="gallery-card" data-gallery-kind="life"><figure><img loading="lazy" src="https://chehov-lit.ru/images/bio-3386/3386-7_3.jpg" alt="Кабинет Чехова в Ялте" /></figure><figcaption><h3>Кабинет Чехова в Ялте</h3><p>Интерьер рабочего пространства писателя. Рассмотрите письменный стол, камин, предметы обстановки и попробуйте представить повседневный распорядок автора.</p><span class="gallery-meta">Фотография · 1899 · источник: chehov-lit.ru</span></figcaption></article>
+    <article class="gallery-card" data-gallery-kind="illustration"><figure><img loading="lazy" src="https://chehov-lit.ru/images/bio-3386/3386-7_11.jpg" alt="Иллюстрация к рассказу Душечка" /></figure><figcaption><h3>«Душечка». Иллюстрация Т. В. Шишмаревой</h3><p>Рисунок к рассказу, опубликованный в подборке материалов о Чехове. Сопоставьте изображённую бытовую сцену с тем, как повествователь характеризует героиню.</p><span class="gallery-meta">Т. В. Шишмарева · 1954 · источник: chehov-lit.ru</span></figcaption></article>
+    <article class="gallery-card" data-gallery-kind="illustration"><figure><img loading="lazy" src="https://chehov-lit.ru/images/bio-3386/3386-7_13.jpg" alt="Иллюстрация к рассказу Душечка, художник Кукрыниксы" /></figure><figcaption><h3>«Душечка». Рисунок Кукрыниксов</h3><p>Вторая художественная интерпретация рассказа. Сравните её с рисунком Т. В. Шишмаревой: какие черты Оленьки становятся заметнее?</p><span class="gallery-meta">Кукрыниксы · 1954 · источник: chehov-lit.ru</span></figcaption></article>
+    <article class="gallery-card" data-gallery-kind="life"><figure><img loading="lazy" src="https://chehov-lit.ru/images/bio-3386/3386-7_32.jpg" alt="Группа людей из круга Московского Художественного театра" /></figure><figcaption><h3>Театральный круг Чехова</h3><p>Групповая фотография из документальной подборки о последних годах писателя. Она помогает увидеть, насколько тесно были связаны его литературная и театральная жизнь.</p><span class="gallery-meta">Групповая фотография · источник: chehov-lit.ru</span></figcaption></article>
+    <article class="gallery-card" data-gallery-kind="theatre"><figure><img loading="lazy" src="https://chehov-lit.ru/images/bio-3386/3386-7_37.jpg" alt="Чехов и участники художественного круга в Ялте" /></figure><figcaption><h3>Чехов и люди его времени</h3><p>Фотография из иллюстрированного раздела «Последние годы жизни. 1898–1904». Изучите одежду, расположение фигур и характер группового портрета как документ эпохи.</p><span class="gallery-meta">Фотография · источник: chehov-lit.ru</span></figcaption></article>
+    <article class="gallery-card" data-gallery-kind="illustration"><figure><img loading="lazy" src="https://chehov-lit.ru/images/bio-3445/3445-29_0.jpg" alt="Эскиз декорации к спектаклю Вишневый сад" /></figure><figcaption><h3>«Вишнёвый сад»: эскиз декорации</h3><p>Эскиз декорации к спектаклю «Вишнёвый сад». Пейзажная композиция позволяет обсудить, как сценография создаёт настроение и символическое пространство пьесы.</p><span class="gallery-meta">А. П. Васильев · 1974 · сборник иллюстраций chehov-lit.ru</span></figcaption></article>
+    <article class="gallery-card" data-gallery-kind="illustration"><figure><img loading="lazy" src="https://chehov-lit.ru/images/bio-3445/3445-29_1.jpg" alt="Иллюстрация Б. Йогансона к первому действию Вишневого сада" /></figure><figcaption><h3>«Вишнёвый сад». Первое действие</h3><p>Иллюстрация к первому действию пьесы. Обратите внимание, как художник организует пространство комнаты и расставляет персонажей.</p><span class="gallery-meta">Б. Йогансон · иллюстрация к I действию · источник: chehov-lit.ru</span></figcaption></article>
+    <article class="gallery-card" data-gallery-kind="theatre"><figure><img loading="lazy" src="https://chehov-lit.ru/images/bio-3445/3445-29_2.jpg" alt="Вишневый сад в постановке Московского Художественного театра 1904 года" /></figure><figcaption><h3>«Вишнёвый сад» на сцене МХТ</h3><p>Фотография постановки Московского Художественного театра 1904 года, действие I. Сценический документ помогает сопоставить авторский текст с театральным воплощением.</p><span class="gallery-meta">Московский Художественный театр · 1904 · источник: chehov-lit.ru</span></figcaption></article>
+    <article class="gallery-card" data-gallery-kind="illustration"><figure><img loading="lazy" src="https://chehov-lit.ru/images/bio-3445/3445-29_4.jpg" alt="Иллюстрация к Вишневому саду, сцена у деревянного дома" /></figure><figcaption><h3>«Вишнёвый сад»: пространство действия</h3><p>Иллюстративный материал к пьесе из тематического сборника. Сопоставьте открытое пространство изображения с мотивами памяти, перемен и утраты в драме.</p><span class="gallery-meta">Иллюстрация из сборника «Иллюстрации к произведениям Чехова»</span></figcaption></article>
+    <article class="gallery-card" data-gallery-kind="theatre"><figure><img loading="lazy" src="https://chehov-lit.ru/images/bio-3445/3445-29_5.jpg" alt="Сценическая композиция к Вишневому саду" /></figure><figcaption><h3>«Вишнёвый сад»: сценическая композиция</h3><p>Ещё один визуальный вариант прочтения пьесы. Найдите детали, которые создают ощущение праздника или тревоги, и объясните их роль.</p><span class="gallery-meta">Материал тематического сборника chehov-lit.ru</span></figcaption></article>
+    <article class="gallery-card" data-gallery-kind="theatre"><figure><img loading="lazy" src="https://chehov-lit.ru/images/bio-3445/3445-29_6.jpg" alt="Сценический эпизод постановки Вишневого сада" /></figure><figcaption><h3>«Вишнёвый сад»: ансамбль персонажей</h3><p>Сценический эпизод показывает группу персонажей в едином пространстве. Проанализируйте, как расположение фигур может передавать отношения между ними.</p><span class="gallery-meta">Театральная иллюстрация из сборника chehov-lit.ru</span></figcaption></article>
+  </div>
+  <p class="gallery-source-note">Источник иллюстраций и документальных материалов: <a href="https://chehov-lit.ru/chehov/bio/illyustracii-k-proizvedeniyam/index.htm" target="_blank" rel="noopener">«Иллюстрации к произведениям Чехова»</a> и <a href="https://chehov-lit.ru/chehov/bio/chehov-v-illyustraciyah/poslednie-gody-zhizni-1898-1904.htm" target="_blank" rel="noopener">«А. П. Чехов в портретах, иллюстрациях, документах. Последние годы жизни»</a>. Изображения загружаются с сайта-источника; права на них принадлежат правообладателям. Использование в учебном ресурсе сопровождается указанием источника.</p>
+
+  <div class="section-heading" style="margin-top:58px">
+    <div class="section-kicker">Работа с визуальными источниками</div>
+    <h2>Исследовательская <em>мастерская</em></h2>
+    <p class="section-lead">Задания разных типов: проверка знаний, сравнительный анализ, мини-эссе и самостоятельное исследование. Ответы проверяются в браузере или остаются у вас для дальнейшей работы.</p>
+  </div>
+  <div class="gallery-task-grid">
+    <article class="gallery-task" id="gallery-quiz">
+      <div class="task-kicker">Задание 1 · тест</div><h3>Проверь наблюдательность</h3>
+      <p>Выберите верные ответы по материалам галереи.</p>
+      <label for="gq1">1. Кто написал портрет Чехова, датированный 1904 годом?</label>
+      <select id="gq1"><option value="">Выберите ответ</option><option>Н. П. Ульянов</option><option>Б. Йогансон</option><option>Кукрыниксы</option></select>
+      <label for="gq2">2. Какой театр представлен на фотографии постановки «Вишнёвого сада» 1904 года?</label>
+      <select id="gq2"><option value="">Выберите ответ</option><option>Московский Художественный театр</option><option>Александринский театр</option><option>Малый театр</option></select>
+      <label for="gq3">3. Кто создал иллюстрацию к первому действию «Вишнёвого сада»?</label>
+      <select id="gq3"><option value="">Выберите ответ</option><option>Б. Йогансон</option><option>Т. В. Шишмарева</option><option>Н. П. Ульянов</option></select>
+      <button class="btn btn-primary" type="button" id="galleryQuizCheck">Проверить ответы</button><div class="gallery-feedback" id="galleryQuizFeedback" aria-live="polite"></div>
+    </article>
+    <article class="gallery-task">
+      <div class="task-kicker">Задание 2 · сопоставление</div><h3>Художник и произведение</h3>
+      <p>Установите соответствие между художником и материалом, представленным в галерее.</p>
+      <label for="gm1">Н. П. Ульянов</label><select id="gm1"><option value="">Выберите</option><option value="portrait">Портрет Чехова</option><option value="dush">Иллюстрация к «Душечке»</option><option value="cherry">Иллюстрация к «Вишнёвому саду»</option></select>
+      <label for="gm2">Т. В. Шишмарева</label><select id="gm2"><option value="">Выберите</option><option value="portrait">Портрет Чехова</option><option value="dush">Иллюстрация к «Душечке»</option><option value="cherry">Иллюстрация к «Вишнёвому саду»</option></select>
+      <label for="gm3">Б. Йогансон</label><select id="gm3"><option value="">Выберите</option><option value="portrait">Портрет Чехова</option><option value="dush">Иллюстрация к «Душечке»</option><option value="cherry">Иллюстрация к «Вишнёвому саду»</option></select>
+      <button class="btn btn-primary" type="button" id="galleryMatchCheck">Проверить соответствия</button><div class="gallery-feedback" id="galleryMatchFeedback" aria-live="polite"></div>
+    </article>
+    <article class="gallery-task">
+      <div class="task-kicker">Задание 3 · анализ источника</div><h3>Портрет как исторический документ</h3>
+      <p>Рассмотрите портрет Н. П. Ульянова. Отметьте наблюдения, которые можно подтвердить самим изображением.</p>
+      <div class="choice-list"><label><input type="checkbox" name="gp" value="pose"> Поза и жесты модели</label><label><input type="checkbox" name="gp" value="clothes"> Одежда и детали внешнего облика</label><label><input type="checkbox" name="gp" value="mood"> Впечатление о настроении, создаваемое выражением лица</label><label><input type="checkbox" name="gp" value="politics"> Политические взгляды писателя</label></div>
+      <label for="gportrait">Сформулируйте два вывода и укажите, какие детали портрета их подтверждают.</label><textarea id="gportrait" placeholder="На портрете можно заметить… Это позволяет предположить…"></textarea>
+      <button class="btn btn-primary" type="button" data-gallery-save="gportrait">Сохранить черновик ответа</button><div class="gallery-feedback" id="gportraitFeedback" aria-live="polite"></div>
+      <p class="rubric">Критерии: наблюдательность, опора на детали, разграничение факта и предположения.</p>
+    </article>
+    <article class="gallery-task">
+      <div class="task-kicker">Задание 4 · сравнение</div><h3>Две «Душечки»</h3>
+      <p>Сравните рисунки Т. В. Шишмаревой и Кукрыниксов (оба датированы 1954 годом в подписи источника).</p>
+      <label for="gdush">Какая сторона характера Оленьки кажется вам наиболее выразительной в каждой работе? Обоснуйте ответ.</label><textarea id="gdush" placeholder="В первой иллюстрации… Во второй… Различие связано с…"></textarea>
+      <button class="btn btn-primary" type="button" data-gallery-save="gdush">Сохранить черновик ответа</button><div class="gallery-feedback" id="gdushFeedback" aria-live="polite"></div>
+      <p class="rubric">Подсказка: сравните позы, мимику, композиционный центр и отношения героини с окружающими.</p>
+    </article>
+    <article class="gallery-task">
+      <div class="task-kicker">Задание 5 · мини-эссе</div><h3>Может ли иллюстрация спорить с текстом?</h3>
+      <p>Напишите мини-эссе объёмом 120–180 слов. Выберите одну иллюстрацию галереи и объясните, помогает ли она глубже понять произведение или предлагает самостоятельную трактовку.</p>
+      <label for="gessay">Ваш текст</label><textarea id="gessay" placeholder="Тезис… Аргумент 1… Аргумент 2… Вывод…"></textarea>
+      <button class="btn btn-primary" type="button" data-gallery-save="gessay">Сохранить черновик ответа</button><div class="gallery-feedback" id="gessayFeedback" aria-live="polite"></div>
+      <p class="rubric">Критерии: тезис, два аргумента с опорой на изображение и текст, логичный вывод, связность.</p>
+    </article>
+    <article class="gallery-task">
+      <div class="task-kicker">Задание 6 · исследование</div><h3>История одной иллюстрации</h3>
+      <p>Выберите рассказ или пьесу Чехова и найдите в открытых каталогах сведения об одном издании с иллюстрациями. Установите художника, год издания, издательство (если указано) и особенности оформления.</p>
+      <label for="gresearch">Запишите результаты и ссылки на использованные источники</label><textarea id="gresearch" placeholder="Произведение и издание… Художник… Год… Что удалось выяснить… Ссылки…"></textarea>
+      <button class="btn btn-primary" type="button" data-gallery-save="gresearch">Сохранить черновик ответа</button><div class="gallery-feedback" id="gresearchFeedback" aria-live="polite"></div>
+      <p class="rubric">Важно: отделяйте сведения из каталога или выходных данных книги от собственных наблюдений.</p>
+    </article>
+    <article class="gallery-task">
+      <div class="task-kicker">Задание 7 · рассуждение</div><h3>Что фотография не рассказывает?</h3>
+      <p>Выберите фотографию ялтинской дачи или кабинета Чехова. Объясните, какую информацию она даёт о жизни писателя и какие вопросы оставляет без ответа.</p>
+      <label for="greason">Развёрнутый ответ</label><textarea id="greason" placeholder="Фотография позволяет увидеть… Однако по ней нельзя достоверно установить…"></textarea>
+      <button class="btn btn-primary" type="button" data-gallery-save="greason">Сохранить черновик ответа</button><div class="gallery-feedback" id="greasonFeedback" aria-live="polite"></div>
+    </article>
+    <article class="gallery-task">
+      <div class="task-kicker">Задание 8 · кураторская работа</div><h3>Соберите мини-выставку</h3>
+      <p>Представьте, что вы куратор школьной выставки «Чехов и его время». Выберите три материала галереи и придумайте для каждого название и пояснение для посетителя.</p>
+      <label for="gcurator">План экспозиции</label><textarea id="gcurator" placeholder="1. Экспонат — название — пояснение…&#10;2. Экспонат — название — пояснение…&#10;3. Экспонат — название — пояснение…&#10;Общая идея выставки…"></textarea>
+      <button class="btn btn-primary" type="button" data-gallery-save="gcurator">Сохранить черновик ответа</button><div class="gallery-feedback" id="gcuratorFeedback" aria-live="polite"></div>
+    </article>
+  </div>
 </section>
 
 <section id="tasks" class="section">
@@ -1160,6 +1299,20 @@ document.querySelectorAll('.nav a, .hero-cta a, a[href^="#"]').forEach(function(
     }
   });
 });
+
+// Интерактивность раздела «Чеховская галерея»
+document.querySelectorAll('[data-gallery-filter]').forEach(function(btn){btn.addEventListener('click',function(){
+  var filter=btn.getAttribute('data-gallery-filter');
+  document.querySelectorAll('[data-gallery-filter]').forEach(function(b){b.classList.toggle('active',b===btn)});
+  document.querySelectorAll('.gallery-card').forEach(function(card){card.hidden=filter!=='all'&&card.getAttribute('data-gallery-kind')!==filter;});
+});});
+var gq=document.getElementById('galleryQuizCheck'); if(gq)gq.addEventListener('click',function(){
+ var answers=[document.getElementById('gq1').value==='Н. П. Ульянов',document.getElementById('gq2').value==='Московский Художественный театр',document.getElementById('gq3').value==='Б. Йогансон'];
+ var n=answers.filter(Boolean).length,box=document.getElementById('galleryQuizFeedback');box.textContent='Результат: '+n+' из 3. '+(n===3?'Отлично! Все ответы верны.':'Проверьте подписи к портрету и материалам «Вишнёвого сада», затем попробуйте ещё раз.');box.classList.add('show');
+});
+var gm=document.getElementById('galleryMatchCheck');if(gm)gm.addEventListener('click',function(){var a=[document.getElementById('gm1').value==='portrait',document.getElementById('gm2').value==='dush',document.getElementById('gm3').value==='cherry'];var b=document.getElementById('galleryMatchFeedback');b.textContent='Верно сопоставлено: '+a.filter(Boolean).length+' из 3. Сверьте подписи под изображениями.';b.classList.add('show');});
+document.querySelectorAll('[data-gallery-save]').forEach(function(btn){btn.addEventListener('click',function(){var id=btn.getAttribute('data-gallery-save'),field=document.getElementById(id),box=document.getElementById(id+'Feedback');var value=field?field.value.trim():'';if(!value){box.textContent='Сначала напишите ответ, затем сохраните черновик.';}else{box.textContent='Черновик подготовлен ('+value.length+' символов). Скопируйте текст в свой документ: ответы не отправляются на сервер и не сохраняются после закрытия страницы.';}box.classList.add('show');});});
+
 </script>
 
 </body>
