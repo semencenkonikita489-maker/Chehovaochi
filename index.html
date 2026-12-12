@@ -1442,7 +1442,7 @@ document.querySelectorAll('[data-gallery-save]').forEach(function(btn){btn.addEv
 </script>
 
 <script>
-/* Многоступенчатая загрузка иллюстраций: оригинал, затем независимые image-proxy */
+/* Резервная загрузка изображений. data-full всегда указывает на реально загруженный файл. */
 (function () {
   function installImageFallbacks() {
     document.querySelectorAll('img').forEach(function (img) {
@@ -1450,32 +1450,49 @@ document.querySelectorAll('[data-gallery-save]').forEach(function(btn){btn.addEv
       img.dataset.fallbackInstalled = '1';
       img.referrerPolicy = 'no-referrer';
       img.decoding = 'async';
+
       var original = img.getAttribute('src') || '';
-      var fullOriginal = img.getAttribute('data-full') || original;
-      var clean = function (u) { return String(u).replace(/^https?:\\/\\//, ''); };
+      var originalFull = img.getAttribute('data-full') || original;
+      var cleanUrl = function (url) {
+        return String(url).replace(/^https?:\/\//i, '');
+      };
       var candidates = [
         original,
-        'https://wsrv.nl/?url=' + encodeURIComponent(clean(original)) + '&output=jpg',
-        'https://images.weserv.nl/?url=' + encodeURIComponent(clean(original)) + '&output=jpg',
-        'https://wsrv.nl/?url=' + encodeURIComponent(clean(original)) + '&w=1600&output=jpg'
-      ].filter(function (u, i, a) { return u && a.indexOf(u) === i; });
-      var index = 0;
+        'https://wsrv.nl/?url=' + encodeURIComponent(cleanUrl(original)) + '&output=jpg',
+        'https://images.weserv.nl/?url=' + encodeURIComponent(cleanUrl(original)) + '&output=jpg'
+      ].filter(function (url, index, list) {
+        return url && list.indexOf(url) === index;
+      });
+
+      var attempt = 0;
       img.addEventListener('error', function () {
-        index++;
-        if (index < candidates.length) {
-          img.src = candidates[index];
-          if (img.hasAttribute('data-full')) img.setAttribute('data-full', candidates[index]);
+        attempt += 1;
+        if (attempt < candidates.length) {
+          img.src = candidates[attempt];
         } else {
           img.classList.add('image-unavailable');
-          img.setAttribute('alt', (img.getAttribute('alt') || 'Изображение') + ' — временно недоступно');
+          img.setAttribute('aria-label', 'Изображение временно недоступно');
         }
       });
-      if (img.hasAttribute('data-full')) img.setAttribute('data-full', fullOriginal);
-      img.src = candidates[0];
+
+      img.addEventListener('load', function () {
+        /* Для увеличения используем тот же адрес, который действительно открылся. */
+        if (img.hasAttribute('data-full')) {
+          img.setAttribute('data-full', img.currentSrc || img.src);
+        }
+      });
+
+      if (img.hasAttribute('data-full')) {
+        img.setAttribute('data-full', originalFull);
+      }
     });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', installImageFallbacks);
-  else installImageFallbacks();
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', installImageFallbacks, { once: true });
+  } else {
+    installImageFallbacks();
+  }
 })();
 </script>
 </body>
