@@ -1442,24 +1442,41 @@ document.querySelectorAll('[data-gallery-save]').forEach(function(btn){btn.addEv
 </script>
 
 <script>
-/* Надёжная загрузка изображений из внешних архивов и музейных сайтов */
-document.addEventListener('DOMContentLoaded', function () {
-  document.querySelectorAll('img').forEach(function (img) {
-    img.addEventListener('error', function () {
-      if (img.dataset.proxyTried === '1') {
-        img.classList.add('image-unavailable');
-        return;
-      }
-      img.dataset.proxyTried = '1';
-      var original = img.currentSrc || img.src;
-      var clean = original.replace(/^https?:\\/\\//, '');
-      var proxy = 'https://images.weserv.nl/?url=' + encodeURIComponent(clean) + '&output=jpg';
+/* Многоступенчатая загрузка иллюстраций: оригинал, затем независимые image-proxy */
+(function () {
+  function installImageFallbacks() {
+    document.querySelectorAll('img').forEach(function (img) {
+      if (img.dataset.fallbackInstalled === '1') return;
+      img.dataset.fallbackInstalled = '1';
       img.referrerPolicy = 'no-referrer';
-      img.src = proxy;
-      if (img.hasAttribute('data-full')) img.setAttribute('data-full', proxy);
-    }, { once: false });
-  });
-});
+      img.decoding = 'async';
+      var original = img.getAttribute('src') || '';
+      var fullOriginal = img.getAttribute('data-full') || original;
+      var clean = function (u) { return String(u).replace(/^https?:\\/\\//, ''); };
+      var candidates = [
+        original,
+        'https://wsrv.nl/?url=' + encodeURIComponent(clean(original)) + '&output=jpg',
+        'https://images.weserv.nl/?url=' + encodeURIComponent(clean(original)) + '&output=jpg',
+        'https://wsrv.nl/?url=' + encodeURIComponent(clean(original)) + '&w=1600&output=jpg'
+      ].filter(function (u, i, a) { return u && a.indexOf(u) === i; });
+      var index = 0;
+      img.addEventListener('error', function () {
+        index++;
+        if (index < candidates.length) {
+          img.src = candidates[index];
+          if (img.hasAttribute('data-full')) img.setAttribute('data-full', candidates[index]);
+        } else {
+          img.classList.add('image-unavailable');
+          img.setAttribute('alt', (img.getAttribute('alt') || 'Изображение') + ' — временно недоступно');
+        }
+      });
+      if (img.hasAttribute('data-full')) img.setAttribute('data-full', fullOriginal);
+      img.src = candidates[0];
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', installImageFallbacks);
+  else installImageFallbacks();
+})();
 </script>
 </body>
 </html>   
